@@ -167,3 +167,11 @@ def test_metrics_endpoint_exposes_the_counters(r, clock, fake, tmp_path):
     text = c.get("/metrics").get_data(as_text=True)
     assert 'gatewise_requests_total{outcome="ok",served_model="big"} 1.0' in text
     assert "gatewise_upstream_seconds_bucket" in text
+
+
+def test_expected_series_exist_at_zero_before_anything_happens(r, clock, fake, tmp_path):
+    c, m, _ = make(r, clock, fake, tmp_path)
+    text = c.get("/metrics").get_data(as_text=True)
+    assert 'gatewise_breaker_opened_total{model="small"} 0.0' in text
+    assert 'gatewise_fallbacks_total{from_model="big",reason="timeout",to_model="mid"} 0.0' in text
+    assert 'gatewise_requests_total{outcome="capacity",served_model="none"} 0.0' in text

@@ -26,3 +26,21 @@ class Metrics:
                                    ["model"], registry=r)
         self.breaker_open = Counter("gatewise_breaker_opened_total", "Times a model's circuit breaker opened",
                                     ["model"], registry=r)
+
+    def prime(self, chain: tuple[str, ...] | list[str]) -> None:
+        """Create every expected series at 0. A labelled counter that first shows up already at 1 loses that first
+        event in rate() and increase(), which undercounts short experiments."""
+        attempt_outcomes = ("ok", "rate_limited", "circuit_open", "timeout", "error", "deadline")
+        for model in chain:
+            self.breaker_open.labels(model)
+            for o in ("ok", "fallback"):
+                self.requests.labels(model, o)
+            for o in attempt_outcomes:
+                self.attempts.labels(model, o)
+            for kind in ("prompt", "completion"):
+                self.tokens.labels(model, kind)
+        for a, b in zip(chain, chain[1:]):
+            for reason in attempt_outcomes[1:-1]:
+                self.fallbacks.labels(a, b, reason)
+        for o in ("capacity", "deadline", "upstream_error", "client_limited", "too_large"):
+            self.requests.labels("none", o)

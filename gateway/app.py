@@ -34,6 +34,7 @@ def create_app(cfg: Config | None = None, *, r: redis.Redis | None = None, upstr
     r = r or redis.Redis.from_url(cfg.redis_url)
     upstream = upstream or Ollama(cfg.ollama_url)
     m = metrics or Metrics()
+    m.prime(cfg.chain)
     buckets = Buckets(r, cfg.key_prefix, clock_ms)
     breaker = Breaker(r, cfg.key_prefix, cfg.breaker_failures, cfg.breaker_window_s, cfg.breaker_cooldown_s)
     router = Router(cfg, buckets, breaker, upstream, m)
