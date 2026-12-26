@@ -1,0 +1,19 @@
+[project]
+name = "gatewise"
+version = "0.1.0"
+description = "An LLM gateway for local models: Redis token buckets, fallback chains, Prometheus metrics and a per-call log for prompt experiments."
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3.0",
+    "redis>=5.0",
+    "prometheus-client>=0.20",
+    "requests>=2.31",
+    "waitress>=3.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
