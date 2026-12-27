@@ -1,4 +1,4 @@
-"""Item H and the api findings: every parameter is honoured or refused with a 400 that names it."""
+"""Item H and the api findings: every parameter is honored or refused with a 400 that names it."""
 
 import json
 

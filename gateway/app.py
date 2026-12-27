@@ -7,9 +7,14 @@ Experiment headers (all optional, written to the call log only):
   X-Prompt-Version  which version of that prompt
   X-Experiment      the experiment run this call belongs to
 
-Every answer is JSON in OpenAI's error shape, including 404, 405, 413 and crashes, because OpenAI clients cannot
-parse an HTML error page. Every chat request writes one call log line, refusals, bodies over the size limit and
-crashes included, because the paper's analysis reads the call log and a request missing from it is invisible.
+Every error the app gives is JSON in OpenAI's error shape, including 404, 405, 413 and crashes (/healthz answers
+with its own report), because OpenAI clients cannot parse an HTML error page. Every chat request the app sees writes
+one call log line, refusals and crashes included, because the paper's analysis reads the call log and a request
+missing from it is invisible.
+
+Bodies over the size limit: one less than 64 KiB over GATEWISE_MAX_BODY_BYTES gets the JSON 413 and a call log line.
+A larger one is refused by waitress with a plain-text 413 before the gateway sees it, so it is not logged or counted
+(see __main__.py).
 """
 
 from __future__ import annotations
@@ -154,7 +159,7 @@ def create_app(cfg: Config | None = None, *, r: redis.Redis | None = None, upstr
 
         model = req.model
         if model != "auto" and model not in cfg.chain:
-            # Checked before any bucket, lease or labelled metric, so random names create nothing.
+            # Checked before any bucket, lease or labeled metric, so random names create nothing.
             try:
                 resolved = catalog.resolve(model)
             except ModelListUnavailable as e:
@@ -273,6 +278,8 @@ def create_app(cfg: Config | None = None, *, r: redis.Redis | None = None, upstr
             out["redis"] = bool(r.ping())
         except redis.RedisError:
             pass
+        # Ollama is asked on every check, not answered from the cache: a list cached before Ollama went down would
+        # report it as up.
         tags = catalog.tags(fresh=True, timeout_s=2.0)
         out["ollama"] = tags is not None
         for model in cfg.chain:

@@ -88,12 +88,12 @@ SCRIPTED = {
 
 
 class FakeOllama:
-    """Answers per model as scripted. A behaviour is "ok", one of SCRIPTED's names, "no_think" (refuses think like
-    a model that cannot think), or a callable (model, messages, params) that returns a Completion or raises.
-    Records every call. `completion` overrides fields of the Completion per model."""
+    """Answers per model as scripted. Each entry of `behavior` is "ok", one of SCRIPTED's names, "no_think" (refuses
+    think like a model that cannot think), or a callable (model, messages, params) that returns a Completion or
+    raises. Records every call. `completion` overrides fields of the Completion per model."""
 
-    def __init__(self, behaviour: dict | None = None):
-        self.behaviour = behaviour or {}
+    def __init__(self, behavior: dict | None = None):
+        self.behavior = behavior or {}
         self.calls: list[dict] = []
         self.completion: dict[str, dict] = {}
         self.capabilities: dict[str, list[str]] = {}  # missing: /api/show cannot say
@@ -108,7 +108,7 @@ class FakeOllama:
         self.calls.append({"model": model, "max_tokens": params.max_tokens, "seed": params.seed,
                            "think": params.think, "timeout_s": timeout_s, "num_ctx": num_ctx, "params": params,
                            "messages": messages})
-        what = self.behaviour.get(model, "ok")
+        what = self.behavior.get(model, "ok")
         if callable(what):
             return what(model, messages, params)
         if what == "no_think" and params.think is not None:

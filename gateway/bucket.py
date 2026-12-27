@@ -27,7 +27,9 @@ end
 
 # KEYS[1] = bucket hash. ARGV = mode, capacity, refill per second, amount, now in ms (or "" for Redis time).
 # mode "take" spends `amount` only if it fits. "refund" gives `amount` back, up to capacity. "force" charges `amount`
-# even below zero: that is debt, which later calls wait to repay. The bucket starts full.
+# even below zero: that is debt (only model buckets get it). Nothing waits for the debt to be repaid: until it is, a
+# take that does not fit is refused at once, and the router sends the call to the next model or answers 429 with
+# Retry-After. The bucket starts full.
 # Returns {allowed (0/1), tokens left after the call (as a string), ms until `amount` fits (-1: never)}.
 _BUCKET = NOW % 5 + """
 local mode = ARGV[1]

@@ -17,7 +17,8 @@ if __name__ == "__main__":
     if warning:
         logging.getLogger("gatewise").warning(warning)
     # channel_request_lookahead=1 lets the app see a client that hung up (waitress.client_disconnected), so no
-    # fallback is started for nobody. Waitress's own body limit sits a little above Flask's, so an oversized body
-    # normally gets Flask's JSON 413 and waitress's limit is only the backstop.
+    # fallback is started for nobody. Waitress's own body limit sits 64 KiB above Flask's. A body less than 64 KiB
+    # over GATEWISE_MAX_BODY_BYTES gets the gateway's JSON 413 and a call log line; a larger one is refused by waitress
+    # with a plain-text 413 before the gateway sees it, so it is not logged or counted.
     serve(app, host=os.environ.get("GATEWISE_HOST", "127.0.0.1"), port=int(os.environ.get("GATEWISE_PORT", "8000")),
           threads=cfg.threads, channel_request_lookahead=1, max_request_body_size=cfg.max_body_bytes + 65_536)

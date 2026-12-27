@@ -40,7 +40,9 @@
           "calcs": [
             "lastNotNull",
             "max"
-          ]
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
         }
       },
       "targets": [
@@ -119,7 +121,9 @@
           "calcs": [
             "lastNotNull",
             "max"
-          ]
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
         }
       },
       "targets": [
@@ -193,7 +197,9 @@
           "calcs": [
             "lastNotNull",
             "max"
-          ]
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
         }
       },
       "targets": [
@@ -240,7 +246,9 @@
           "calcs": [
             "lastNotNull",
             "max"
-          ]
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
         }
       },
       "targets": [
@@ -285,7 +293,9 @@
           "calcs": [
             "lastNotNull",
             "max"
-          ]
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
         }
       },
       "targets": [
@@ -338,7 +348,9 @@
           "calcs": [
             "lastNotNull",
             "max"
-          ]
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
         }
       },
       "targets": [
@@ -383,7 +395,9 @@
           "calcs": [
             "lastNotNull",
             "max"
-          ]
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
         }
       },
       "targets": [
@@ -443,7 +457,9 @@
           "calcs": [
             "lastNotNull",
             "max"
-          ]
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
         }
       },
       "targets": [
@@ -523,7 +539,9 @@
           "calcs": [
             "lastNotNull",
             "max"
-          ]
+          ],
+          "sortBy": "Max",
+          "sortDesc": true
         }
       },
       "targets": [
@@ -546,7 +564,7 @@
         "type": "prometheus",
         "uid": "prom"
       },
-      "description": "Calls that waited for their model to load (load over 1 s), and background warm-ups started.",
+      "description": "Calls that found their model unloaded (or could not tell) and reported a load over 1 s, or reported a load over 5 s, and background warm-ups started.",
       "gridPos": {
         "x": 12,
         "y": 38,

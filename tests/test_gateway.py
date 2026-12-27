@@ -50,17 +50,17 @@ def test_an_empty_bucket_falls_back_to_the_next_model(r, clock, fake, tmp_path):
 
 
 def test_an_error_falls_back_and_the_failed_model_gets_its_tokens_back(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "error"}
+    fake.behavior = {"big": "error"}
     c, m, _ = make(r, clock, fake, tmp_path, model_buckets={"big": Bucket(capacity=30, refill_per_s=0.001)})
     res = post(c).get_json()
     assert res["model"] == "mid"
     assert res["gateway"]["attempts"][0]["outcome"] == "error"
-    fake.behaviour = {}
+    fake.behavior = {}
     assert post(c).get_json()["model"] == "big"  # the refund left room for one more call
 
 
 def test_repeated_errors_open_the_breaker_and_the_model_is_skipped(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "error"}
+    fake.behavior = {"big": "error"}
     c, m, _ = make(r, clock, fake, tmp_path, breaker_failures=2)
     post(c)
     post(c)
@@ -72,7 +72,7 @@ def test_repeated_errors_open_the_breaker_and_the_model_is_skipped(r, clock, fak
 
 
 def test_a_named_model_in_the_chain_only_falls_back_below_it(r, clock, fake, tmp_path):
-    fake.behaviour = {"mid": "error", "small": "error"}
+    fake.behavior = {"mid": "error", "small": "error"}
     c, m, _ = make(r, clock, fake, tmp_path)
     res = post(c, model="mid")
     assert res.status_code == 502
@@ -80,7 +80,7 @@ def test_a_named_model_in_the_chain_only_falls_back_below_it(r, clock, fake, tmp
 
 
 def test_a_model_outside_the_chain_never_falls_back(r, clock, fake, tmp_path):
-    fake.behaviour = {"other": "error"}
+    fake.behavior = {"other": "error"}
     c, m, _ = make(r, clock, fake, tmp_path)
     res = post(c, model="other")
     assert res.status_code == 502
@@ -108,7 +108,7 @@ def test_a_call_bigger_than_every_bucket_is_413_not_a_retry(r, clock, fake, tmp_
 
 
 def test_a_timeout_on_every_model_is_504(r, clock, fake, tmp_path):
-    fake.behaviour = {k: "timeout" for k in CHAIN}
+    fake.behavior = {k: "timeout" for k in CHAIN}
     c, m, _ = make(r, clock, fake, tmp_path)
     assert post(c).status_code == 504
 
@@ -133,7 +133,7 @@ def test_seed_think_max_tokens_and_context_size_reach_the_model(r, clock, fake, 
     post(c, seed=7, think=False)
     call = {k: v for k, v in fake.calls[0].items() if k not in ("params", "messages")}
     assert call == {"model": "big", "max_tokens": 20, "seed": 7, "think": False, "timeout_s": 120.0, "num_ctx": 2048}
-    fake.behaviour = {"big": "error"}
+    fake.behavior = {"big": "error"}
     post(c)
     assert fake.calls[-1]["model"] == "mid" and fake.calls[-1]["num_ctx"] == 4096  # the default
 
@@ -151,7 +151,7 @@ def test_bad_requests_are_400(r, clock, fake, tmp_path, body, needle):
 
 
 def test_every_request_writes_one_call_log_line_with_the_experiment_headers(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "error"}
+    fake.behavior = {"big": "error"}
     c, m, log = make(r, clock, fake, tmp_path)
     post(c, headers={"X-Prompt-Id": "triage", "X-Prompt-Version": "3", "X-Experiment": "run-1"})
     (line,) = log.read_text().splitlines()
@@ -201,8 +201,30 @@ def test_the_new_outcomes_and_series_are_primed_at_zero(r, clock, fake, tmp_path
     assert 'le="600.0"' in text  # the top bucket covers three 120 s timeouts and more
 
 
+def test_every_upstream_outcome_the_router_records_is_primed(r, clock, fake, tmp_path):
+    """gatewise_upstream_seconds exists at 0 for every outcome a call can end with, so no series first shows up at
+    1, and none of these calls creates a new series."""
+    from gateway.metrics import UPSTREAM_OUTCOMES
+
+    def series():
+        return {(s.labels["model"], s.labels["outcome"]) for fam in m.registry.collect()
+                if fam.name == "gatewise_upstream_seconds" for s in fam.samples if s.name.endswith("_count")}
+
+    c, m, _ = make(r, clock, fake, tmp_path, breaker_failures=1000)
+    primed = series()
+    assert primed == {(model, o) for model in CHAIN for o in UPSTREAM_OUTCOMES}
+    for what in ("ok", "error", "timeout", "busy", "not_found", "bad_request", "unsupported", "too_long"):
+        fake.behavior = {"big": what}
+        post(c)
+    fake.behavior = {"big": "timeout"}
+    post(c, headers={"X-Deadline-Ms": "5000"})  # cut by the client's deadline
+    for o in UPSTREAM_OUTCOMES:
+        assert metric(m, "gatewise_upstream_seconds_count", {"model": "big", "outcome": o}) == 1
+    assert series() == primed
+
+
 def test_a_failed_request_is_timed_under_none(r, clock, fake, tmp_path):
-    fake.behaviour = {k: "timeout" for k in CHAIN}
+    fake.behavior = {k: "timeout" for k in CHAIN}
     c, m, _ = make(r, clock, fake, tmp_path)
     post(c)
     assert metric(m, "gatewise_request_seconds_count", {"served_model": "none"}) == 1

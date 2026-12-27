@@ -129,7 +129,7 @@ def test_expired_leases_do_not_count(r, clock, fake, tmp_path):
 
 def test_the_lease_is_released_on_every_path(r, clock, fake, tmp_path):
     c, m, _ = make(r, clock, fake, tmp_path, model_buckets={"mid": Bucket(capacity=5, refill_per_s=1)})
-    fake.behaviour = {"big": "error"}
+    fake.behavior = {"big": "error"}
     post(c)  # big errors, mid is rate limited (after its lease), small answers
     for k in CHAIN:
         assert r.zcard(f"t:inflight:{k}") == 0
@@ -188,6 +188,49 @@ def test_a_cold_load_feeds_the_cold_average(r, clock, fake, tmp_path):
     assert float(r.hget("t:ewma:big", "cold")) == 12.0
 
 
+def test_a_load_reported_by_a_model_that_was_already_loaded_is_not_a_cold_load(r, clock, fake, tmp_path):
+    fake.loaded = ["big"]
+    fake.completion = {"big": {"load_s": 1.3, "prompt_eval_s": 0.5, "eval_s": 2.0}}
+    c, m, _ = make(r, clock, fake, tmp_path)
+    post(c)
+    assert r.hget("t:ewma:big", "cold") is None
+    assert metric(m, "gatewise_cold_loads_total", {"model": "big"}) == 0
+    fake.loaded = []  # unloaded when the call starts: its load is a cold load (a new gateway, so no cached list)
+    fake.completion["big"]["load_s"] = 12.0
+    c, m, _ = make(r, clock, fake, tmp_path)
+    post(c)
+    assert float(r.hget("t:ewma:big", "cold")) == 12.0
+    assert metric(m, "gatewise_cold_loads_total", {"model": "big"}) == 1
+
+
+def test_a_reload_after_admission_still_counts(r, clock, fake, tmp_path):
+    # big is listed as loaded when the call is admitted, then mid (its group) unloads it before Ollama runs the
+    # call, so the call waits for a real load. Calls to a model that really was loaded reported at most 1.48 s in the call logs.
+    fake.loaded = ["big"]
+    fake.completion = {"big": {"load_s": 12.0, "prompt_eval_s": 0.5, "eval_s": 2.0}}
+    c, m, _ = make(r, clock, fake, tmp_path, exclusive=(("big", "mid"),))
+    res = post(c)
+    assert res.get_json()["gateway"]["attempts"][0]["resident"] is True
+    assert float(r.hget("t:ewma:big", "cold")) == 12.0
+    assert metric(m, "gatewise_cold_loads_total", {"model": "big"}) == 1
+
+
+def test_any_load_over_1_s_clears_the_cached_loaded_list(r, clock, fake, tmp_path):
+    # Even a load that is not counted as cold may have unloaded another model of the group, so /api/ps is asked
+    # again on the next call instead of being trusted for 2 s. A load under 1 s keeps the cached list.
+    asked = []
+    fake.ps = lambda timeout_s=0.5: asked.append(1) or ["big"]
+    fake.completion = {"big": {"load_s": 1.3, "prompt_eval_s": 0.5, "eval_s": 2.0}}
+    c, m, _ = make(r, clock, fake, tmp_path)
+    post(c)
+    assert r.hget("t:ewma:big", "cold") is None and len(asked) == 1
+    fake.completion["big"]["load_s"] = 0.2
+    post(c)
+    assert len(asked) == 2  # the 1.3 s load cleared the list
+    post(c)
+    assert len(asked) == 2  # the 0.2 s load did not
+
+
 def test_waiting_for_another_model_in_the_group_to_unload_counts(r, clock, fake, tmp_path):
     # big and mid cannot be loaded together. big has 2 calls in flight at 50 s each, so mid would start only after
     # about 100 s; with a 30 s deadline it is skipped as busy, and small answers.
@@ -241,7 +284,7 @@ def test_a_cold_model_with_no_load_measured_is_warmed_instead_of_eating_the_dead
     # big is not loaded and its load time is unknown. Before the fix it was called, the load outlasted the 10 s
     # deadline, the chain ended with a 504 while mid sat loaded and idle, and nothing was learned.
     fake.loaded = ["mid", "small"]
-    fake.behaviour = {"big": "timeout"}
+    fake.behavior = {"big": "timeout"}
     fake.warm_s = 12.0  # the warm-up's load took 12 s
     c, m, _ = make(r, clock, fake, tmp_path)
     res = post(c, headers={"X-Deadline-Ms": "10000"})
@@ -306,7 +349,7 @@ def test_concurrent_requests_see_each_others_leases(r, clock, fake, tmp_path):
         return Completion(content="slow answer", prompt_tokens=10, completion_tokens=5, latency_s=1.0,
                           done_reason="stop")
 
-    fake.behaviour = {"big": slow}
+    fake.behavior = {"big": slow}
     c, m, _ = make(r, clock, fake, tmp_path, max_inflight={"big": 1})
     results = {}
     t = threading.Thread(target=lambda: results.setdefault("first", post(c)))
@@ -333,7 +376,7 @@ def test_the_lease_lasts_the_attempts_budget_plus_30_s(r, clock, fake, tmp_path)
         seen.append((score - clock(), r.pttl("t:inflight:big")))
         return Completion(content="x", prompt_tokens=10, completion_tokens=5, latency_s=0.01, done_reason="stop")
 
-    fake.behaviour = {"big": look}
+    fake.behavior = {"big": look}
     c, m, _ = make(r, clock, fake, tmp_path, timeouts_s={"big": 120})
     post(c)
     post(c, headers={"X-Deadline-Ms": "60000"})  # the deadline shortens the budget, and the lease with it
@@ -388,7 +431,7 @@ def test_two_releases_out_of_order_leave_the_gauge_at_zero(r, clock, fake, tmp_p
         return n
 
     monkeypatch.setattr(Leases, "release", release)
-    fake.behaviour = {"big": slow}
+    fake.behavior = {"big": slow}
     c, m, _ = make(r, clock, fake, tmp_path)
     threads = [threading.Thread(target=lambda: post(c)) for _ in range(2)]
     for t in threads:

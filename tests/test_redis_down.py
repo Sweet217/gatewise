@@ -84,7 +84,7 @@ def test_redis_dying_while_the_model_generates_keeps_the_answer_and_the_log_line
             return Completion(content="done", prompt_tokens=10, completion_tokens=5, latency_s=0.5,
                               done_reason="stop")
 
-        fake.behaviour = {"big": answer_then_kill}
+        fake.behavior = {"big": answer_then_kill}
         c, m, log = app_on(f"redis://127.0.0.1:{port}/0", fake, tmp_path)
         res = c.post("/v1/chat/completions", json={"messages": MSGS, "max_tokens": 20})
         assert res.status_code == 200 and res.get_json()["choices"][0]["message"]["content"] == "done"
@@ -113,7 +113,7 @@ def test_redis_dying_after_a_model_failed_keeps_that_attempt_on_record(fake, tmp
             proc.wait(5)
             raise UpstreamError(f"{model}: HTTP 500")
 
-        fake.behaviour = {"big": fail_after_kill}
+        fake.behavior = {"big": fail_after_kill}
         c, m, log = app_on(f"redis://127.0.0.1:{port}/0", fake, tmp_path)
         res = c.post("/v1/chat/completions", json={"messages": MSGS, "max_tokens": 20})
         assert res.status_code == 503 and [x["model"] for x in fake.calls] == ["big"]

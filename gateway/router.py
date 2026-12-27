@@ -44,7 +44,8 @@ from .upstream import Completion, GenParams, Ollama, UpstreamError, UpstreamTime
 GUARD_TOKENS_PER_REQUEST = 32
 GUARD_TOKENS_PER_MESSAGE = 6
 LEASE_EXTRA_S = 30.0  # a lease outlives its attempt's timeout by this much, then expires on its own
-COLD_LOAD_S = 1.0  # a load_duration above this was a cold load
+COLD_LOAD_S = 1.0  # a load_duration above this is a cold load when the model was not listed as loaded
+RELOAD_S = 5.0  # a model listed as loaded that reports more than this was unloaded after admission
 
 
 @dataclass
@@ -286,8 +287,9 @@ class Router:
             raise
         if not lease.acquired:
             n = lease.inflight_before
-            why = f"{n} calls in flight, the cap is {cap}" if n >= cap else \
-                f"{n} calls in flight at about {t.run:.1f} s each, then this one (about {own:.1f} s), would not " \
+            calls = "1 call" if n == 1 else f"{n} calls"
+            why = f"{calls} in flight, the cap is {cap}" if n >= cap else \
+                f"{calls} in flight at about {t.run:.1f} s each, then this one (about {own:.1f} s), would not " \
                 f"finish within {budget - wait:.1f} s"
             return Attempt(model, "busy", why, retry_after_ms=retry_ms, inflight=n, resident=resident), n, resident
         if model in self.cfg.chain:
@@ -483,7 +485,8 @@ class Router:
             charged = used
         elif used > cost:
             # The estimate was low (numbers, code and Chinese have fewer characters per token). Charge the rest
-            # even below zero, so the next calls wait for the debt to be repaid.
+            # even below zero. The gateway never waits for the debt: until it is repaid, calls this model's bucket
+            # cannot cover go to the next model, or get a 429 with Retry-After when no model can take them.
             self._gauge(model, self._safe(call, "debt", self.buckets.charge, key, bucket, used - cost))
             charged = used
         sample = None  # seconds this call ran, without queue wait or load
@@ -502,9 +505,14 @@ class Router:
             if c.completion_tokens > 0:
                 samples["per_token"] = sample / c.completion_tokens
         if c.load_s > COLD_LOAD_S:
-            self.m.cold_loads.labels(label).inc()
-            samples["cold"] = c.load_s
-            self.catalog.forget_resident()
+            self.catalog.forget_resident()  # this load may have unloaded another model of its group
+            # A call to a model that was already loaded can still report a load of just over 1 s (up to 1.48 s in
+            # the call logs). That is not a cold load, and four such samples once pulled qwen3:32b's average from
+            # about 15 s to 6.9 s. So a call to a model listed as loaded measures one only above RELOAD_S: then the
+            # model was unloaded after this call was admitted, for example by a model of its exclusive group.
+            if resident is not True or c.load_s > RELOAD_S:
+                self.m.cold_loads.labels(label).inc()
+                samples["cold"] = c.load_s
         if samples:
             self._safe(call, "ewma", self.ewma.update_all, model, samples)
         self.m.upstream_latency.labels(label, "ok").observe(c.latency_s)

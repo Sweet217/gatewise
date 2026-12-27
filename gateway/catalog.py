@@ -29,25 +29,32 @@ class Catalog:
         self._tags_at = float("-inf")
         self._tags_tried_at = float("-inf")
         self._ps: set[str] | None = None
-        self._ps_at = float("-inf")
+        self._ps_at = float("-inf")  # when the loaded-models list was fetched
+        self._ps_gen = 0  # counts forget_resident() calls, so a fetch can tell that one happened while it ran
+        self._ps_fetch = threading.Lock()  # one fetch at a time; callers that need fresh data wait for it
         self._caps: dict[str, frozenset[str]] = {}
 
     # Pulled models -------------------------------------------------------------------------------------------------
 
     def _refresh_tags(self, timeout_s: float = 1.5) -> list[str] | None:
+        """Ask Ollama now. Returns its list, or None when it did not answer; the cache keeps the last good list."""
         with self._lock:
             self._tags_tried_at = self.clock_s()  # claimed before the call, so threads do not all ask at once
         tags = self.upstream.tags(timeout_s=timeout_s)
-        with self._lock:
-            if tags is not None:
+        if tags is not None:
+            with self._lock:
                 self._tags, self._tags_at = tags, self.clock_s()
-            return self._tags
+        return tags
 
     def tags(self, *, fresh: bool = False, timeout_s: float = 1.5) -> list[str] | None:
-        """The pulled models, from the cache when it is recent. None when Ollama was never reachable."""
-        if fresh or self.clock_s() - self._tags_at > TAGS_FRESH_S:
-            if fresh or self.clock_s() - self._tags_tried_at > TAGS_RETRY_S:
-                return self._refresh_tags(timeout_s)
+        """The pulled models, from the cache when it is recent. None when Ollama was never reachable.
+
+        fresh=True asks Ollama now and answers only from that: None means Ollama did not answer this time, even
+        when an older list is cached. /healthz uses it, so a down Ollama fails the check."""
+        if fresh:
+            return self._refresh_tags(timeout_s)
+        if self.clock_s() - self._tags_at > TAGS_FRESH_S and self.clock_s() - self._tags_tried_at > TAGS_RETRY_S:
+            self._refresh_tags(timeout_s)
         return self._tags
 
     def resolve(self, name: str) -> str | None:
@@ -63,7 +70,8 @@ class Catalog:
         if tags is not None and (hit := find(tags)):
             return hit
         if self.clock_s() - self._tags_tried_at > TAGS_RETRY_S:  # a miss may be a model pulled a moment ago
-            tags = self._refresh_tags()
+            self._refresh_tags()
+            tags = self._tags  # the new list, or the cached one when Ollama did not answer
         if tags is None:
             raise ModelListUnavailable("cannot reach Ollama to check the model list")
         return find(tags)
@@ -71,22 +79,30 @@ class Catalog:
     # Loaded models -------------------------------------------------------------------------------------------------
 
     def resident(self, model: str) -> bool | None:
-        """True when the model is loaded, False when it is not, None when Ollama cannot say."""
-        with self._lock:
-            stale = self.clock_s() - self._ps_at > PS_FRESH_S
-            if stale:
-                self._ps_at = self.clock_s()  # claimed before the call, so threads do not all ask at once
-        if stale:
-            names = self.upstream.ps(timeout_s=0.5)
-            with self._lock:
-                self._ps = set(names) if names is not None else None
-        if self._ps is None:
+        """True when the model is loaded, False when it is not, None when Ollama cannot say.
+
+        A stale list is never answered from. The first caller fetches; callers that arrive during the fetch wait
+        for it (at most the 0.5 s timeout) instead of reading the old list. After a long idle spell the old list can
+        be hours old: a burst then sent four calls to a model it listed as loaded, which had been unloaded since."""
+        if self.clock_s() - self._ps_at > PS_FRESH_S:
+            with self._ps_fetch:
+                if self.clock_s() - self._ps_at > PS_FRESH_S:  # nobody refreshed it while this caller waited
+                    gen = self._ps_gen
+                    names = self.upstream.ps(timeout_s=0.5)
+                    with self._lock:
+                        self._ps = set(names) if names is not None else None
+                        # A forget during the fetch means this answer may predate the load: ask again next time.
+                        self._ps_at = self.clock_s() if self._ps_gen == gen else float("-inf")
+        ps = self._ps
+        if ps is None:
             return None
-        return model in self._ps or f"{model}:latest" in self._ps
+        return model in ps or f"{model}:latest" in ps
 
     def forget_resident(self) -> None:
         """A call just loaded or swapped models: ask again next time."""
-        self._ps_at = float("-inf")
+        with self._lock:
+            self._ps_gen += 1
+            self._ps_at = float("-inf")
 
     # Capabilities --------------------------------------------------------------------------------------------------
 

@@ -163,3 +163,91 @@ def test_show_tags_ps_and_warm(stub):
 def test_the_connection_pool_holds_as_many_connections_as_threads():
     o = Ollama("http://127.0.0.1:1", pool_size=32)
     assert o.session.get_adapter("http://x")._pool_maxsize == 32
+
+
+def test_a_stale_loaded_list_is_never_answered_from_while_it_is_refreshed():
+    """After an idle spell, callers that arrive while the first one refreshes /api/ps must get the new list, not
+    the old one (a burst once sent four calls to a model the old list still showed as loaded)."""
+    import threading
+    import time as _time
+
+    from gateway.catalog import Catalog
+
+    class SlowPs:
+        def __init__(self):
+            self.calls = 0
+            self.loaded = ["qwen3:32b"]
+
+        def ps(self, timeout_s):
+            self.calls += 1
+            _time.sleep(0.2)
+            return list(self.loaded)
+
+    now = [0.0]
+    up = SlowPs()
+    cat = Catalog(up, clock_s=lambda: now[0])
+    assert cat.resident("qwen3:32b") is True
+    up.loaded = ["qwen3:8b"]  # the model was unloaded while the gateway sat idle
+    now[0] = 3600.0
+    seen = []
+    threads = [threading.Thread(target=lambda: seen.append(cat.resident("qwen3:32b"))) for _ in range(8)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert seen == [False] * 8
+    assert up.calls == 2  # one fetch at start, one refresh for all eight callers
+
+
+def test_a_forget_during_a_fetch_of_the_loaded_list_is_not_lost():
+    """forget_resident() while /api/ps is being fetched means that answer may predate a load or a swap: the next
+    caller asks again instead of trusting it for 2 s."""
+    import threading
+
+    from gateway.catalog import Catalog
+
+    class SlowPs:
+        def __init__(self):
+            self.calls = 0
+            self.answers = [["qwen3:8b"], ["qwen3:32b"]]
+            self.fetching = threading.Event()
+            self.go_on = threading.Event()
+
+        def ps(self, timeout_s):
+            self.calls += 1
+            if self.calls == 1:
+                self.fetching.set()
+                self.go_on.wait(5)
+            return self.answers[self.calls - 1]
+
+    up = SlowPs()
+    cat = Catalog(up, clock_s=lambda: 0.0)  # a frozen clock: the list never gets old on its own
+    t = threading.Thread(target=cat.resident, args=("qwen3:32b",))
+    t.start()
+    assert up.fetching.wait(5)
+    cat.forget_resident()  # a call just loaded qwen3:32b while the first fetch was out
+    up.go_on.set()
+    t.join()
+    assert cat.resident("qwen3:32b") is True
+    assert up.calls == 2
+
+
+def test_a_failed_refresh_keeps_the_last_model_list():
+    from gateway.catalog import Catalog
+
+    class Up:
+        tags_list = ["qwen3:8b", "extra:7b"]
+
+        def tags(self, timeout_s):
+            return self.tags_list
+
+    now = [0.0]
+    up = Up()
+    cat = Catalog(up, clock_s=lambda: now[0])
+    assert cat.tags(fresh=True) == ["qwen3:8b", "extra:7b"]
+    up.tags_list = None
+    assert cat.tags(fresh=True) is None  # /healthz sees Ollama down
+    assert cat.tags() == ["qwen3:8b", "extra:7b"]  # /v1/models keeps the last list
+    now[0] = 10.0
+    assert cat.resolve("extra:7b") == "extra:7b"
+    assert cat.resolve("missing") is None  # the refresh on a miss fails: 404 from the last list, not 502

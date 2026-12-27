@@ -36,7 +36,7 @@ def test_when_no_model_fits_the_answer_is_openai_context_length_exceeded(r, cloc
 
 
 def test_ollamas_exact_count_falls_back_and_skips_models_that_cannot_fit(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "too_long"}  # Ollama counted 5000 prompt tokens
+    fake.behavior = {"big": "too_long"}  # Ollama counted 5000 prompt tokens
     spec = Bucket(capacity=100, refill_per_s=0.001)
     c, m, _ = make(r, clock, fake, tmp_path, num_ctx={"small": 16384}, model_buckets={"big": spec})
     res = post(c)
@@ -49,7 +49,7 @@ def test_ollamas_exact_count_falls_back_and_skips_models_that_cannot_fit(r, cloc
 
 
 def test_exact_overflow_on_every_model_reports_ollamas_numbers(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "too_long"}
+    fake.behavior = {"big": "too_long"}
     c, m, _ = make(r, clock, fake, tmp_path)
     res = post(c)
     assert res.status_code == 400
@@ -77,7 +77,7 @@ def test_the_bucket_still_charges_four_characters_per_token(r, clock, fake, tmp_
         during["tokens"] = float(r.hget("t:bucket:model:big", "tokens"))
         raise UpstreamTimeout(f"{model}: no answer")
 
-    fake.behaviour = {"big": look}
+    fake.behavior = {"big": look}
     c, m, _ = make(r, clock, fake, tmp_path, model_buckets={"big": Bucket(capacity=100, refill_per_s=0.001)})
     res = post(c)
     assert during["tokens"] == 70  # 40 // 4 + 20 charged while the call runs
@@ -123,7 +123,7 @@ def test_capabilities_are_asked_once_and_not_cached_when_ollama_cannot_say(r, cl
 
 
 def test_a_does_not_support_thinking_400_retries_once_without_think(r, clock, fake, tmp_path):
-    fake.behaviour = {"small": "no_think"}
+    fake.behavior = {"small": "no_think"}
     spec = Bucket(capacity=100, refill_per_s=0.001)
     c, m, _ = make(r, clock, fake, tmp_path, model_buckets={"small": spec})
     res = post(c, model="small", think=True)
@@ -164,7 +164,7 @@ def test_done_reason_length_is_length(r, clock, fake, tmp_path):
 # C. Upstream 4xx -----------------------------------------------------------------------------------------------------
 
 def test_an_ollama_400_about_the_request_is_a_400_and_ends_the_chain(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "bad_request"}
+    fake.behavior = {"big": "bad_request"}
     spec = Bucket(capacity=100, refill_per_s=0.001)
     c, m, _ = make(r, clock, fake, tmp_path, model_buckets={"big": spec})
     res = post(c)
@@ -175,7 +175,7 @@ def test_an_ollama_400_about_the_request_is_a_400_and_ends_the_chain(r, clock, f
 
 
 def test_a_chain_model_that_is_not_pulled_falls_back_without_blame(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "not_found"}
+    fake.behavior = {"big": "not_found"}
     spec = Bucket(capacity=100, refill_per_s=0.001)
     c, m, _ = make(r, clock, fake, tmp_path, breaker_failures=1, model_buckets={"big": spec})
     res = post(c)
@@ -186,14 +186,14 @@ def test_a_chain_model_that_is_not_pulled_falls_back_without_blame(r, clock, fak
 
 
 def test_when_no_chain_model_is_pulled_the_answer_is_502_model_unavailable(r, clock, fake, tmp_path):
-    fake.behaviour = {k: "not_found" for k in CHAIN}
+    fake.behavior = {k: "not_found" for k in CHAIN}
     c, m, _ = make(r, clock, fake, tmp_path)
     res = post(c)
     assert res.status_code == 502 and res.get_json()["error"]["code"] == "model_unavailable"
 
 
 def test_unsupported_and_ollama_busy_fall_back_without_blame(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "unsupported", "mid": "busy"}
+    fake.behavior = {"big": "unsupported", "mid": "busy"}
     c, m, _ = make(r, clock, fake, tmp_path, breaker_failures=1)
     res = post(c)
     assert res.get_json()["model"] == "small" and outcomes(res) == ["unsupported", "busy", "ok"]
@@ -201,7 +201,7 @@ def test_unsupported_and_ollama_busy_fall_back_without_blame(r, clock, fake, tmp
 
 
 def test_a_5xx_counts_toward_the_breaker(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "error"}
+    fake.behavior = {"big": "error"}
     c, m, _ = make(r, clock, fake, tmp_path, breaker_failures=1)
     post(c)
     assert r.exists("t:breaker:open:big")
@@ -211,7 +211,7 @@ def test_an_unexpected_exception_refunds_the_charge_and_releases_the_lease(r, cl
     def boom(model, messages, params):
         raise KeyError("parsing bug")
 
-    fake.behaviour = {"big": boom}
+    fake.behavior = {"big": boom}
     c, m, log = make(r, clock, fake, tmp_path, model_buckets={"big": Bucket(capacity=100, refill_per_s=0.001)})
     res = post(c, headers={"X-Experiment": "run-1"})
     assert res.status_code == 500 and res.get_json()["error"]["type"] == "internal_error"
@@ -256,7 +256,7 @@ def test_when_ollama_cannot_list_models_only_chain_models_are_served(r, clock, f
 
 
 def test_a_listed_model_that_vanished_is_404(r, clock, fake, tmp_path):
-    fake.behaviour = {"other": "not_found"}
+    fake.behavior = {"other": "not_found"}
     c, m, _ = make(r, clock, fake, tmp_path, model_buckets={"other": Bucket(capacity=100, refill_per_s=0.001)})
     res = post(c, model="other")
     assert res.status_code == 404 and res.get_json()["error"]["code"] == "model_not_found"
@@ -278,7 +278,7 @@ def test_v1_models_lists_the_chain_then_the_other_pulled_models(r, clock, fake, 
 # D and E. Breaker hygiene and charges on timeout ---------------------------------------------------------------------
 
 def test_a_timeout_caused_by_the_clients_deadline_never_counts(r, clock, fake, tmp_path):
-    fake.behaviour = {k: "timeout" for k in CHAIN}
+    fake.behavior = {k: "timeout" for k in CHAIN}
     c, m, _ = make(r, clock, fake, tmp_path, breaker_failures=1)
     res = post(c, headers={"X-Deadline-Ms": "5000"})
     assert res.status_code == 504 and outcomes(res) == ["deadline"]
@@ -287,7 +287,7 @@ def test_a_timeout_caused_by_the_clients_deadline_never_counts(r, clock, fake, t
 
 
 def test_a_timeout_behind_other_calls_does_not_count(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "timeout"}
+    fake.behavior = {"big": "timeout"}
     r.zadd("t:inflight:big", {"someone-else": clock() + 600_000})
     c, m, _ = make(r, clock, fake, tmp_path, breaker_failures=1)
     res = post(c)
@@ -297,7 +297,7 @@ def test_a_timeout_behind_other_calls_does_not_count(r, clock, fake, tmp_path):
 
 
 def test_a_timeout_on_a_model_that_was_not_loaded_does_not_count(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "timeout"}
+    fake.behavior = {"big": "timeout"}
     fake.loaded = ["mid"]
     c, m, _ = make(r, clock, fake, tmp_path, breaker_failures=1)
     res = post(c)
@@ -311,7 +311,7 @@ def test_a_timeout_on_a_model_that_was_not_loaded_does_not_count(r, clock, fake,
 def test_a_timeout_at_the_models_own_limit_counts_even_with_a_deadline(r, clock, fake, tmp_path):
     # D: only a timeout caused by the deadline is "deadline". Here the model's own 10 s timeout binds, well inside
     # the 200 s deadline, so the model is to blame.
-    fake.behaviour = {"big": "timeout"}
+    fake.behavior = {"big": "timeout"}
     fake.loaded = ["big", "mid", "small"]
     c, m, _ = make(r, clock, fake, tmp_path, breaker_failures=1, timeouts_s={"big": 10})
     res = post(c, headers={"X-Deadline-Ms": "200000"})
@@ -322,18 +322,18 @@ def test_a_timeout_at_the_models_own_limit_counts_even_with_a_deadline(r, clock,
 def test_short_deadlines_do_not_drain_the_bucket(r, clock, fake, tmp_path):
     # F5: four requests give up after 1 s, and Ollama stops each generation. Keeping each 4,010-token charge left
     # the default 20,000-token bucket at 3,960, so every client was sent past big for about 40 s.
-    fake.behaviour = {"big": "timeout"}
+    fake.behavior = {"big": "timeout"}
     c, m, _ = make(r, clock, fake, tmp_path)
     for _ in range(4):
         res = post(c, max_tokens=4000, headers={"X-Deadline-Ms": "1000"})
         assert res.status_code == 504 and outcomes(res) == ["deadline"]
     assert float(r.hget("t:bucket:model:big", "tokens")) == 20_000
-    fake.behaviour = {}
+    fake.behavior = {}
     assert outcomes(post(c, max_tokens=4000)) == ["ok"]
 
 
 def test_a_timeout_on_an_idle_loaded_model_counts(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "timeout"}
+    fake.behavior = {"big": "timeout"}
     fake.loaded = ["big"]
     c, m, _ = make(r, clock, fake, tmp_path, breaker_failures=1)
     post(c)
@@ -360,7 +360,7 @@ def test_a_real_count_above_the_estimate_puts_the_bucket_in_debt(r, clock, fake,
     assert res["gateway"]["attempts"][0]["charged"] == 140
     assert float(r.hget("t:bucket:model:big", "tokens")) == -40
     assert metric(m, "gatewise_bucket_tokens", {"model": "big"}) == -40
-    assert post(c).get_json()["model"] == "mid"  # big waits for its debt to be repaid
+    assert post(c).get_json()["model"] == "mid"  # nothing waits: big is skipped until its debt is repaid
 
 
 def test_the_bucket_gauge_shows_the_level_after_the_refund(r, clock, fake, tmp_path):
@@ -424,7 +424,7 @@ def test_the_call_log_records_the_new_fields(r, clock, fake, tmp_path):
 # api-13. A client that went away -------------------------------------------------------------------------------------
 
 def test_no_fallback_starts_for_a_client_that_went_away(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": "error"}
+    fake.behavior = {"big": "error"}
     c, m, log = make(r, clock, fake, tmp_path)
     gone = iter([False, True])
     res = c.post("/v1/chat/completions", json={"messages": MSGS, "max_tokens": 20},
@@ -462,8 +462,27 @@ def test_healthz_reports_each_chain_model(r, clock, fake, tmp_path):
     assert c.get("/healthz").status_code == 503  # Ollama is down
 
 
+def test_healthz_fails_when_ollama_goes_down_after_it_answered(r, clock, fake, tmp_path):
+    """The check asks Ollama each time. A model list cached while Ollama was up must not report it as up later."""
+    fake.tags_list = ["big", "mid", "extra:7b"]
+    c, m, _ = make(r, clock, fake, tmp_path)
+    assert c.get("/healthz").status_code == 200
+    assert [x["id"] for x in c.get("/v1/models").get_json()["data"]] == [*CHAIN, "extra:7b"]  # cached now
+    fake.tags_list = None
+    calls = fake.tags_calls
+    res = c.get("/healthz")
+    assert res.status_code == 503 and fake.tags_calls == calls + 1
+    body = res.get_json()
+    assert body["redis"] is True and body["ollama"] is False
+    assert body["models"] == {"big": {"present": False, "breaker_open": False},
+                              "mid": {"present": False, "breaker_open": False},
+                              "small": {"present": False, "breaker_open": False}}
+    fake.tags_list = ["big", "mid"]
+    assert c.get("/healthz").status_code == 200  # back up
+
+
 def test_usage_is_what_the_model_counted(r, clock, fake, tmp_path):
-    fake.behaviour = {"big": lambda model, messages, params: Completion(
+    fake.behavior = {"big": lambda model, messages, params: Completion(
         content="x", prompt_tokens=7, completion_tokens=3, latency_s=0.01, done_reason="stop", usage_estimated=True)}
     c, m, log = make(r, clock, fake, tmp_path)
     assert post(c).get_json()["usage"] == {"prompt_tokens": 7, "completion_tokens": 3, "total_tokens": 10}

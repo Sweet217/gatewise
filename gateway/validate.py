@@ -1,6 +1,6 @@
 """Check an OpenAI style chat request and turn it into what the router needs.
 
-The rule: a parameter the gateway cannot honour is refused with a 400 that names it, never ignored. A client that
+The rule: a parameter the gateway cannot honor is refused with a 400 that names it, never ignored. A client that
 sends n=2 or a tools list and gets a normal looking answer would draw the wrong conclusions from it. Only fields
 with no effect on the output (user, metadata, store, ...) and unknown names are ignored.
 """
@@ -181,7 +181,7 @@ def _format(body: dict) -> str | dict | None:
 
 
 def _refuse_unsupported(body: dict) -> None:
-    """Known OpenAI parameters that would change the output and that the gateway cannot honour."""
+    """Known OpenAI parameters that would change the output and that the gateway cannot honor."""
     stream = body.get("stream")
     if stream is not None and not isinstance(stream, bool):
         raise BadRequest("stream must be true or false", "stream")
