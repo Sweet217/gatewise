@@ -1,0 +1,159 @@
+{
+ "experiment": "estimator",
+ "written_at": "2026-12-26 23:03:05 CST",
+ "env": {
+  "machine": "Apple M1 Max",
+  "mem_bytes": "34359738368",
+  "macos": "27.2.1",
+  "ollama": "0.32.1",
+  "python": "3.14.8"
+ },
+ "guard_chars_per_token": 3.0,
+ "model": "qwen3:8b",
+ "rows": [
+  {
+   "kind": "English prose (project docs)",
+   "chars": 6000,
+   "real_tokens": 1709,
+   "estimate": 2038,
+   "chars_per_token": 3.5108250438853132,
+   "over_estimate_pct": 19.2510239906378
+  },
+  {
+   "kind": "English prose (project docs)",
+   "chars": 6000,
+   "real_tokens": 1631,
+   "estimate": 2038,
+   "chars_per_token": 3.678724708767627,
+   "over_estimate_pct": 24.954015941140405
+  },
+  {
+   "kind": "English prose (project docs)",
+   "chars": 6000,
+   "real_tokens": 1468,
+   "estimate": 2038,
+   "chars_per_token": 4.087193460490464,
+   "over_estimate_pct": 38.828337874659404
+  },
+  {
+   "kind": "English prose (project docs)",
+   "chars": 6000,
+   "real_tokens": 1718,
+   "estimate": 2038,
+   "chars_per_token": 3.492433061699651,
+   "over_estimate_pct": 18.62630966239814
+  },
+  {
+   "kind": "Python source",
+   "chars": 6000,
+   "real_tokens": 1533,
+   "estimate": 2038,
+   "chars_per_token": 3.9138943248532287,
+   "over_estimate_pct": 32.94194390084801
+  },
+  {
+   "kind": "Python source",
+   "chars": 6000,
+   "real_tokens": 1372,
+   "estimate": 2038,
+   "chars_per_token": 4.373177842565598,
+   "over_estimate_pct": 48.542274052478135
+  },
+  {
+   "kind": "Python source",
+   "chars": 6000,
+   "real_tokens": 1527,
+   "estimate": 2038,
+   "chars_per_token": 3.9292730844793713,
+   "over_estimate_pct": 33.46430910281598
+  },
+  {
+   "kind": "Python source",
+   "chars": 6000,
+   "real_tokens": 1568,
+   "estimate": 2038,
+   "chars_per_token": 3.826530612244898,
+   "over_estimate_pct": 29.97448979591837
+  },
+  {
+   "kind": "JSON (dashboard)",
+   "chars": 6000,
+   "real_tokens": 1654,
+   "estimate": 2038,
+   "chars_per_token": 3.6275695284159615,
+   "over_estimate_pct": 23.216444981862153
+  },
+  {
+   "kind": "JSON (dashboard)",
+   "chars": 6000,
+   "real_tokens": 1598,
+   "estimate": 2038,
+   "chars_per_token": 3.7546933667083855,
+   "over_estimate_pct": 27.53441802252816
+  },
+  {
+   "kind": "Hex digests",
+   "chars": 6000,
+   "real_tokens": 5284,
+   "estimate": 2038,
+   "chars_per_token": 1.1355034065102196,
+   "over_estimate_pct": -61.430734292202885
+  },
+  {
+   "kind": "Hex digests",
+   "chars": 6000,
+   "real_tokens": 5319,
+   "estimate": 2038,
+   "chars_per_token": 1.1280315848843767,
+   "over_estimate_pct": -61.684527166760674
+  },
+  {
+   "kind": "Hex digests",
+   "chars": 6000,
+   "real_tokens": 5300,
+   "estimate": 2038,
+   "chars_per_token": 1.1320754716981132,
+   "over_estimate_pct": -61.54716981132076
+  },
+  {
+   "kind": "Hex digests",
+   "chars": 6000,
+   "real_tokens": 5265,
+   "estimate": 2038,
+   "chars_per_token": 1.1396011396011396,
+   "over_estimate_pct": -61.29154795821462
+  },
+  {
+   "kind": "Base64",
+   "chars": 6000,
+   "real_tokens": 4430,
+   "estimate": 2038,
+   "chars_per_token": 1.3544018058690745,
+   "over_estimate_pct": -53.99548532731377
+  },
+  {
+   "kind": "Base64",
+   "chars": 6000,
+   "real_tokens": 4493,
+   "estimate": 2038,
+   "chars_per_token": 1.3354106387714222,
+   "over_estimate_pct": -54.64055196973069
+  },
+  {
+   "kind": "Base64",
+   "chars": 6000,
+   "real_tokens": 4507,
+   "estimate": 2038,
+   "chars_per_token": 1.3312624805857556,
+   "over_estimate_pct": -54.781451076103835
+  },
+  {
+   "kind": "Base64",
+   "chars": 6000,
+   "real_tokens": 4480,
+   "estimate": 2038,
+   "chars_per_token": 1.3392857142857142,
+   "over_estimate_pct": -54.50892857142857
+  }
+ ]
+}

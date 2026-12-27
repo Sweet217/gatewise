@@ -1,0 +1,406 @@
+== overhead 22:10:30
+qwen2.5:1.5b {'direct_p50_ms': 317.1, 'direct_p95_ms': 442.5, 'gateway_p50_ms': 330.0, 'gateway_p95_ms': 414.9, 'added_p50_ms': 11.6, 'added_p95_ms': 69.9, 'added_mean_ms': -75.6}
+qwen3:8b {'direct_p50_ms': 684.2, 'direct_p95_ms': 808.8, 'gateway_p50_ms': 693.3, 'gateway_p95_ms': 827.0, 'added_p50_ms': 12.0, 'added_p95_ms': 118.5, 'added_mean_ms': 5.2}
+Exception in thread Thread-1 (run):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/server.py", line 325, in run
+    self.asyncore.loop(
+    ~~~~~~~~~~~~~~~~~~^
+        timeout=self.adj.asyncore_loop_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        map=self._map,
+        ^^^^^^^^^^^^^^
+        use_poll=self.adj.asyncore_use_poll,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 240, in loop
+    poll_fun(timeout, map)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 167, in poll
+    r, w, e = select.select(r, w, e, timeout)
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+wrote <repo>/notes/results/article-bench/overhead.json
+== burst 22:14:13
+direct 8 0 5 / 8 p95 9.3 {'qwen3:8b': 5} {'200': 5, 'client_timeout': 3}
+direct 8 1 5 / 8 p95 8.7 {'qwen3:8b': 5} {'200': 5, 'client_timeout': 3}
+direct 8 2 5 / 8 p95 8.6 {'qwen3:8b': 5} {'200': 5, 'client_timeout': 3}
+direct 16 0 5 / 16 p95 9.3 {'qwen3:8b': 5} {'200': 5, 'client_timeout': 11}
+direct 16 1 5 / 16 p95 9.0 {'qwen3:8b': 5} {'client_timeout': 11, '200': 5}
+direct 16 2 5 / 16 p95 8.3 {'qwen3:8b': 5} {'client_timeout': 11, '200': 5}
+direct 32 0 5 / 32 p95 8.5 {'qwen3:8b': 5} {'client_timeout': 27, '200': 5}
+direct 32 1 5 / 32 p95 8.6 {'qwen3:8b': 5} {'client_timeout': 27, '200': 5}
+direct 32 2 5 / 32 p95 8.7 {'qwen3:8b': 5} {'client_timeout': 27, '200': 5}
+fallback_on_error 8 0 5 / 8 p95 8.8 {'qwen3:8b': 5} {'200': 5, 'client_timeout': 3}
+fallback_on_error 8 1 5 / 8 p95 8.4 {'qwen3:8b': 5} {'client_timeout': 3, '200': 5}
+fallback_on_error 8 2 5 / 8 p95 9.3 {'qwen3:8b': 5} {'200': 5, 'client_timeout': 3}
+fallback_on_error 16 0 5 / 16 p95 8.3 {'qwen3:8b': 5} {'client_timeout': 11, '200': 5}
+fallback_on_error 16 1 5 / 16 p95 8.3 {'qwen3:8b': 5} {'client_timeout': 11, '200': 5}
+fallback_on_error 16 2 6 / 16 p95 9.4 {'qwen3:8b': 6} {'200': 6, 'client_timeout': 10}
+fallback_on_error 32 0 5 / 32 p95 9.1 {'qwen3:8b': 5} {'client_timeout': 27, '200': 5}
+fallback_on_error 32 1 5 / 32 p95 9.0 {'qwen3:8b': 5} {'client_timeout': 27, '200': 5}
+fallback_on_error 32 2 5 / 32 p95 9.4 {'qwen3:8b': 5} {'client_timeout': 27, '200': 5}
+Exception in thread Thread-170 (run):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/server.py", line 325, in run
+    self.asyncore.loop(
+    ~~~~~~~~~~~~~~~~~~^
+        timeout=self.adj.asyncore_loop_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        map=self._map,
+        ^^^^^^^^^^^^^^
+        use_poll=self.adj.asyncore_use_poll,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 240, in loop
+    poll_fun(timeout, map)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 167, in poll
+    r, w, e = select.select(r, w, e, timeout)
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+inflight_cap 8 0 7 / 8 p95 7.3 {'qwen3:8b': 3, 'qwen2.5:1.5b': 4} {'200': 7, 'client_timeout': 1}
+inflight_cap 8 1 8 / 8 p95 9.3 {'qwen3:8b': 4, 'qwen2.5:1.5b': 4} {'200': 8}
+inflight_cap 8 2 7 / 8 p95 8.4 {'qwen3:8b': 3, 'qwen2.5:1.5b': 4} {'200': 7, 'client_timeout': 1}
+inflight_cap 16 0 8 / 16 p95 7.7 {'qwen2.5:1.5b': 4, 'qwen3:8b': 4} {'429': 8, '200': 8}
+inflight_cap 16 1 8 / 16 p95 7.9 {'qwen2.5:1.5b': 4, 'qwen3:8b': 4} {'429': 8, '200': 8}
+inflight_cap 16 2 7 / 16 p95 8.0 {'qwen2.5:1.5b': 4, 'qwen3:8b': 3} {'200': 7, '429': 8, 'client_timeout': 1}
+inflight_cap 32 0 8 / 32 p95 8.9 {'qwen3:8b': 4, 'qwen2.5:1.5b': 4} {'200': 8, '429': 24}
+inflight_cap 32 1 8 / 32 p95 8.8 {'qwen2.5:1.5b': 4, 'qwen3:8b': 4} {'429': 24, '200': 8}
+inflight_cap 32 2 7 / 32 p95 7.9 {'qwen3:8b': 3, 'qwen2.5:1.5b': 4} {'429': 24, '200': 7, 'client_timeout': 1}
+Exception in thread Thread-339 (run):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/server.py", line 325, in run
+    self.asyncore.loop(
+    ~~~~~~~~~~~~~~~~~~^
+        timeout=self.adj.asyncore_loop_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        map=self._map,
+        ^^^^^^^^^^^^^^
+        use_poll=self.adj.asyncore_use_poll,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 240, in loop
+    poll_fun(timeout, map)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 167, in poll
+    r, w, e = select.select(r, w, e, timeout)
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+deadline 8 0 6 / 8 p95 8.7 {'qwen3:8b': 5, 'qwen2.5:1.5b': 1} {'client_timeout': 2, '200': 6}
+deadline 8 1 6 / 8 p95 7.9 {'qwen3:8b': 4, 'qwen2.5:1.5b': 2} {'200': 6, 'client_timeout': 2}
+deadline 8 2 7 / 8 p95 8.8 {'qwen3:8b': 4, 'qwen2.5:1.5b': 3} {'200': 7, 'client_timeout': 1}
+deadline 16 0 10 / 16 p95 8.5 {'qwen2.5:1.5b': 7, 'qwen3:8b': 3} {'429': 4, 'client_timeout': 2, '200': 10}
+deadline 16 1 11 / 16 p95 9.0 {'qwen3:8b': 4, 'qwen2.5:1.5b': 7} {'429': 5, '200': 11}
+deadline 16 2 10 / 16 p95 9.3 {'qwen2.5:1.5b': 7, 'qwen3:8b': 3} {'200': 10, '429': 5, 'client_timeout': 1}
+deadline 32 0 9 / 32 p95 8.3 {'qwen2.5:1.5b': 6, 'qwen3:8b': 3} {'200': 9, '429': 23}
+deadline 32 1 10 / 32 p95 8.2 {'qwen3:8b': 3, 'qwen2.5:1.5b': 7} {'429': 22, '200': 10}
+deadline 32 2 10 / 32 p95 8.2 {'qwen2.5:1.5b': 7, 'qwen3:8b': 3} {'200': 10, '429': 22}
+Exception in thread Thread-508 (run):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/server.py", line 325, in run
+    self.asyncore.loop(
+    ~~~~~~~~~~~~~~~~~~^
+        timeout=self.adj.asyncore_loop_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        map=self._map,
+        ^^^^^^^^^^^^^^
+        use_poll=self.adj.asyncore_use_poll,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 240, in loop
+    poll_fun(timeout, map)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 167, in poll
+    r, w, e = select.select(r, w, e, timeout)
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+cap_and_deadline 8 0 8 / 8 p95 8.1 {'qwen3:8b': 4, 'qwen2.5:1.5b': 4} {'200': 8}
+cap_and_deadline 8 1 8 / 8 p95 7.9 {'qwen2.5:1.5b': 4, 'qwen3:8b': 4} {'200': 8}
+cap_and_deadline 8 2 8 / 8 p95 8.7 {'qwen2.5:1.5b': 4, 'qwen3:8b': 4} {'200': 8}
+cap_and_deadline 16 0 8 / 16 p95 6.7 {'qwen3:8b': 4, 'qwen2.5:1.5b': 4} {'200': 8, '429': 8}
+cap_and_deadline 16 1 8 / 16 p95 8.2 {'qwen2.5:1.5b': 4, 'qwen3:8b': 4} {'200': 8, '429': 8}
+cap_and_deadline 16 2 8 / 16 p95 8.4 {'qwen3:8b': 4, 'qwen2.5:1.5b': 4} {'200': 8, '429': 8}
+cap_and_deadline 32 0 8 / 32 p95 8.5 {'qwen2.5:1.5b': 4, 'qwen3:8b': 4} {'429': 24, '200': 8}
+cap_and_deadline 32 1 8 / 32 p95 7.9 {'qwen2.5:1.5b': 4, 'qwen3:8b': 4} {'429': 24, '200': 8}
+cap_and_deadline 32 2 8 / 32 p95 8.7 {'qwen3:8b': 4, 'qwen2.5:1.5b': 4} {'429': 24, '200': 8}
+Exception in thread Thread-677 (run):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/server.py", line 325, in run
+    self.asyncore.loop(
+    ~~~~~~~~~~~~~~~~~~^
+        timeout=self.adj.asyncore_loop_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        map=self._map,
+        ^^^^^^^^^^^^^^
+        use_poll=self.adj.asyncore_use_poll,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 240, in loop
+    poll_fun(timeout, map)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 167, in poll
+    r, w, e = select.select(r, w, e, timeout)
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+wrote <repo>/notes/results/article-bench/burst.json
+== breaker 22:27:21
+breaker_on {'mean_s': 0.77758923843503, 'p95_s': 1.315406393341254, 'calls_to_failing_model': 40, 'seconds_spent_on_failing_model': 5.42, 'answered': 40}
+Exception in thread Thread-846 (run):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/server.py", line 325, in run
+    self.asyncore.loop(
+    ~~~~~~~~~~~~~~~~~~^
+        timeout=self.adj.asyncore_loop_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        map=self._map,
+        ^^^^^^^^^^^^^^
+        use_poll=self.adj.asyncore_use_poll,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 240, in loop
+    poll_fun(timeout, map)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 167, in poll
+    r, w, e = select.select(r, w, e, timeout)
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+breaker_off {'mean_s': 1.2992675135436003, 'p95_s': 1.7200459587038492, 'calls_to_failing_model': 40, 'seconds_spent_on_failing_model': 24.08, 'answered': 40}
+Exception in thread Thread-847 (run):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/server.py", line 325, in run
+    self.asyncore.loop(
+    ~~~~~~~~~~~~~~~~~~^
+        timeout=self.adj.asyncore_loop_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        map=self._map,
+        ^^^^^^^^^^^^^^
+        use_poll=self.adj.asyncore_use_poll,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 240, in loop
+    poll_fun(timeout, map)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 167, in poll
+    r, w, e = select.select(r, w, e, timeout)
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+wrote <repo>/notes/results/article-bench/breaker.json
+== ratelimit 22:29:02
+Exception in thread {'client_bucket': [5, 1.0], 'greedy_ok': 6, 'polite_total_s': 15.418645708821714, 'polite_extra_tries': 10, 'bystander_statuses': [200, 200, 200, 200, 200], 'greedy2_statuses': [200, 200, 200, 200, 200, 200, 429, 429, 429, 429, 429, 429, 429, 429, 429]}Thread-848 (run)
+:
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/server.py", line 325, in run
+    self.asyncore.loop(
+    ~~~~~~~~~~~~~~~~~~^
+        timeout=self.adj.asyncore_loop_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        map=self._map,
+        ^^^^^^^^^^^^^^
+        use_poll=self.adj.asyncore_use_poll,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 240, in loop
+    poll_fun(timeout, map)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 167, in poll
+    r, w, e = select.select(r, w, e, timeout)
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+wrote <repo>/notes/results/article-bench/ratelimit.json
+== think 22:29:27
+default empty 20 length 20 mean s 9.59
+False empty 0 length 0 mean s 1.78
+Exception in thread Thread-850 (run):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/server.py", line 325, in run
+    self.asyncore.loop(
+    ~~~~~~~~~~~~~~~~~~^
+        timeout=self.adj.asyncore_loop_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        map=self._map,
+        ^^^^^^^^^^^^^^
+        use_poll=self.adj.asyncore_use_poll,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 240, in loop
+    poll_fun(timeout, map)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 167, in poll
+    r, w, e = select.select(r, w, e, timeout)
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+wrote <repo>/notes/results/article-bench/think.json
+== overflow 22:33:14
+60 1972 direct 1972 True True | gw 200 qwen3:8b True True
+60 1975 direct 1975 True True | gw 200 qwen3:8b True True
+60 1970 direct 1970 True True | gw 200 qwen3:8b True True
+60 1985 direct 1985 True True | gw 200 qwen3:8b True True
+120 4057 direct 4057 True True | gw 200 qwen3:8b True True
+120 4056 direct 4056 True True | gw 200 qwen3:8b True True
+120 4059 direct 4059 True True | gw 200 qwen3:8b True True
+120 4060 direct 4060 True True | gw 200 qwen3:8b True True
+160 5423 direct 2050 False False | gw 200 qwen2.5:1.5b False True
+160 5430 direct 2050 False False | gw 200 qwen2.5:1.5b False True
+160 5427 direct 2050 False False | gw 200 qwen2.5:1.5b False True
+160 5420 direct 2050 False False | gw 200 qwen2.5:1.5b False True
+260 8877 direct 2050 False False | gw 200 qwen2.5:1.5b False True
+260 8843 direct 2050 False False | gw 200 qwen2.5:1.5b False True
+260 8866 direct 2050 False False | gw 200 qwen2.5:1.5b False True
+260 8845 direct 2050 False False | gw 200 qwen2.5:1.5b False True
+400 13637 direct 2050 False False | gw 200 qwen2.5:1.5b False True
+400 13670 direct 2050 False False | gw 200 qwen2.5:1.5b False True
+400 13644 direct 2050 False False | gw 200 qwen2.5:1.5b False True
+400 13674 direct 2050 False False | gw 200 qwen2.5:1.5b False True
+600 20550 direct 2050 False False | gw 400 None None None
+600 20517 direct 2050 False False | gw 400 None None None
+600 20514 direct 2050 False False | gw 400 None None None
+600 20532 direct 2050 False False | gw 400 None None None
+1000 None direct 2050 False False | gw 400 None None None
+1000 None direct 2050 False False | gw 400 None None None
+1000 None direct 2050 False False | gw 400 None None None
+1000 None direct 2050 False False | gw 400 None None None
+Exception in thread Thread-851 (run):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/server.py", line 325, in run
+    self.asyncore.loop(
+    ~~~~~~~~~~~~~~~~~~^
+        timeout=self.adj.asyncore_loop_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        map=self._map,
+        ^^^^^^^^^^^^^^
+        use_poll=self.adj.asyncore_use_poll,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 240, in loop
+    poll_fun(timeout, map)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 167, in poll
+    r, w, e = select.select(r, w, e, timeout)
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+wrote <repo>/notes/results/article-bench/overflow.json
+== estimator 22:59:30
+English prose (project docs) 6000 1709 2038
+English prose (project docs) 6000 1631 2038
+English prose (project docs) 6000 1468 2038
+English prose (project docs) 6000 1718 2038
+Python source 6000 1533 2038
+Python source 6000 1372 2038
+Python source 6000 1527 2038
+Python source 6000 1568 2038
+JSON (dashboard) 6000 1654 2038
+JSON (dashboard) 6000 1598 2038
+Hex digests 6000 5284 2038
+Hex digests 6000 5319 2038
+Hex digests 6000 5300 2038
+Hex digests 6000 5265 2038
+Base64 6000 4430 2038
+Base64 6000 4493 2038
+Base64 6000 4507 2038
+Base64 6000 4480 2038
+wrote <repo>/notes/results/article-bench/estimator.json
+== burst32 23:03:05
+no_exclusive 0 8 / 8 {'qwen3:8b': 4, 'qwen2.5:1.5b': 3, 'qwen3:32b': 1} {'200': 8} ['qwen3:8b']
+no_exclusive 1 8 / 8 {'qwen3:8b': 4, 'qwen2.5:1.5b': 3, 'qwen3:32b': 1} {'200': 8} ['qwen3:8b']
+no_exclusive 2 8 / 8 {'qwen3:8b': 4, 'qwen2.5:1.5b': 3, 'qwen3:32b': 1} {'200': 8} ['qwen3:8b']
+exclusive_32b_8b 0 6 / 8 {'qwen2.5:1.5b': 4, 'qwen3:32b': 2} {'429': 2, '200': 6} ['qwen3:32b', 'qwen2.5:1.5b']
+exclusive_32b_8b 1 6 / 8 {'qwen2.5:1.5b': 4, 'qwen3:32b': 2} {'200': 6, '429': 2} ['qwen3:32b', 'qwen2.5:1.5b']
+exclusive_32b_8b 2 6 / 8 {'qwen2.5:1.5b': 4, 'qwen3:32b': 2} {'200': 6, '429': 2} ['qwen3:32b', 'qwen2.5:1.5b']
+Exception in thread Thread-877 (run):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/server.py", line 325, in run
+    self.asyncore.loop(
+    ~~~~~~~~~~~~~~~~~~^
+        timeout=self.adj.asyncore_loop_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        map=self._map,
+        ^^^^^^^^^^^^^^
+        use_poll=self.adj.asyncore_use_poll,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 240, in loop
+    poll_fun(timeout, map)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.14/site-packages/waitress/wasyncore.py", line 167, in poll
+    r, w, e = select.select(r, w, e, timeout)
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+wrote <repo>/notes/results/article-bench/burst32.json

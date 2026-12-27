@@ -1,0 +1,277 @@
+{
+ "experiment": "calibrate",
+ "written_at": "2026-12-26 22:10:17 CST",
+ "env": {
+  "machine": "Apple M1 Max",
+  "mem_bytes": "34359738368",
+  "macos": "27.2.1",
+  "ollama": "0.32.1",
+  "python": "3.14.8"
+ },
+ "max_tokens": 128,
+ "rows": [
+  {
+   "model": "qwen3:32b",
+   "cold": {
+    "status": 200,
+    "secs": 24.446504624793306,
+    "served": "qwen3:32b",
+    "content": "A token bucket is a traffic shaping algorithm that controls the rate of data transmission by allowing a certain number of \"tokens\" to be added to a bucket at a fixed rate, with each token representing permission to send a specific amount of data. When data is sent, tokens are removed from the bucket, and if no tokens are available, the traffic is either delayed or dropped, ensuring a controlled and predictable flow of network traffic.",
+    "reasoning": null,
+    "prompt_tokens": 29,
+    "completion_tokens": 86,
+    "done_reason": "stop",
+    "load_s": 15.787248792,
+    "total_s": 24.38609525
+   },
+   "warm": [
+    {
+     "status": 200,
+     "secs": 5.738233290845528,
+     "served": "qwen3:32b",
+     "content": "A circuit breaker is an automatically operated electrical switch designed to protect an electrical circuit from damage caused by overload or short circuit. When it detects a fault condition, it interrupts the current flow by opening the circuit, and can be manually or automatically reset once the issue is resolved.",
+     "reasoning": null,
+     "prompt_tokens": 29,
+     "completion_tokens": 55,
+     "done_reason": "stop",
+     "load_s": 0.158171583,
+     "total_s": 5.725993416
+    },
+    {
+     "status": 200,
+     "secs": 5.3242381669115275,
+     "served": "qwen3:32b",
+     "content": "A hash table is a data structure that stores key-value pairs, allowing for fast lookups, insertions, and deletions. It uses a hash function to compute an index into an array where the value is stored, making operations typically very efficient.",
+     "reasoning": null,
+     "prompt_tokens": 29,
+     "completion_tokens": 51,
+     "done_reason": "stop",
+     "load_s": 0.131194375,
+     "total_s": 5.317374542
+    },
+    {
+     "status": 200,
+     "secs": 5.549931916873902,
+     "served": "qwen3:32b",
+     "content": "TCP slow start is an algorithm used to prevent network congestion by gradually increasing the amount of data sent over a network connection. It starts with a small number of packets and doubles the amount sent each round trip until congestion is detected or the network's capacity is reached.",
+     "reasoning": null,
+     "prompt_tokens": 29,
+     "completion_tokens": 53,
+     "done_reason": "stop",
+     "load_s": 0.161904166,
+     "total_s": 5.539402708
+    },
+    {
+     "status": 200,
+     "secs": 6.729893042007461,
+     "served": "qwen3:32b",
+     "content": "A B-tree is a self-balancing tree data structure that maintains sorted data and allows for efficient insertion, deletion, and search operations. It is optimized for systems that read and write large blocks of data, like file systems and databases, by keeping the tree height low and maximizing the number of keys stored in each node.",
+     "reasoning": null,
+     "prompt_tokens": 29,
+     "completion_tokens": 65,
+     "done_reason": "stop",
+     "load_s": 0.125239459,
+     "total_s": 6.725339417
+    },
+    {
+     "status": 200,
+     "secs": 4.453825125005096,
+     "served": "qwen3:32b",
+     "content": "Garbage collection is an automatic process in many programming languages that identifies and removes memory that is no longer in use by a program. This helps prevent memory leaks and reduces the need for manual memory management.",
+     "reasoning": null,
+     "prompt_tokens": 28,
+     "completion_tokens": 41,
+     "done_reason": "stop",
+     "load_s": 0.133985875,
+     "total_s": 4.448927375
+    }
+   ],
+   "warm_mean_s": 5.559224308328703,
+   "tok_per_s": 9.783620644621838,
+   "loaded_after": [
+    {
+     "name": "qwen3:32b",
+     "size_vram": 20527437577,
+     "context_length": 4096
+    }
+   ]
+  },
+  {
+   "model": "qwen3:8b",
+   "cold": {
+    "status": 200,
+    "secs": 4.72894712514244,
+    "served": "qwen3:8b",
+    "content": "A token bucket is a networking mechanism that controls data transmission by allowing a certain amount of data to be sent based on available \"tokens.\" It helps manage bandwidth and ensures fair usage by limiting the rate at which data can be sent.",
+    "reasoning": null,
+    "prompt_tokens": 29,
+    "completion_tokens": 47,
+    "done_reason": "stop",
+    "load_s": 3.301851167,
+    "total_s": 4.724202292
+   },
+   "warm": [
+    {
+     "status": 200,
+     "secs": 1.2069327079225332,
+     "served": "qwen3:8b",
+     "content": "A circuit breaker is a safety device that automatically interrupts the flow of electricity when it detects an overload or short circuit. It protects electrical systems by cutting off power to prevent damage or fire.",
+     "reasoning": null,
+     "prompt_tokens": 29,
+     "completion_tokens": 38,
+     "done_reason": "stop",
+     "load_s": 0.121667709,
+     "total_s": 1.202331417
+    },
+    {
+     "status": 200,
+     "secs": 1.7716672499664128,
+     "served": "qwen3:8b",
+     "content": "A hash table is a data structure that stores key-value pairs, using a hash function to compute an index for each key, allowing for fast lookups, insertions, and deletions. It efficiently maps keys to their corresponding values by distributing them across an array based on the hash value.",
+     "reasoning": null,
+     "prompt_tokens": 29,
+     "completion_tokens": 59,
+     "done_reason": "stop",
+     "load_s": 0.133342083,
+     "total_s": 1.767537125
+    },
+    {
+     "status": 200,
+     "secs": 1.6709845829755068,
+     "served": "qwen3:8b",
+     "content": "TCP slow start is a mechanism that gradually increases the amount of data sent over a network connection to avoid overwhelming the network. It starts by sending a small amount of data and doubles the amount sent with each acknowledgment received, until it reaches a predefined threshold or the network's capacity.",
+     "reasoning": null,
+     "prompt_tokens": 29,
+     "completion_tokens": 56,
+     "done_reason": "stop",
+     "load_s": 0.119027041,
+     "total_s": 1.669557041
+    },
+    {
+     "status": 200,
+     "secs": 1.3622689999174327,
+     "served": "qwen3:8b",
+     "content": "A B-tree is a self-balancing data structure that keeps data sorted and allows for efficient insertion, deletion, and search operations. It is commonly used in databases and file systems to manage large amounts of data efficiently.",
+     "reasoning": null,
+     "prompt_tokens": 29,
+     "completion_tokens": 44,
+     "done_reason": "stop",
+     "load_s": 0.118894,
+     "total_s": 1.360133875
+    },
+    {
+     "status": 200,
+     "secs": 1.23120795795694,
+     "served": "qwen3:8b",
+     "content": "Garbage collection is an automatic process that manages memory by identifying and removing objects that are no longer in use by a program. It helps prevent memory leaks and simplifies memory management for developers.",
+     "reasoning": null,
+     "prompt_tokens": 28,
+     "completion_tokens": 39,
+     "done_reason": "stop",
+     "load_s": 0.120874709,
+     "total_s": 1.229396625
+    }
+   ],
+   "warm_mean_s": 1.448612299747765,
+   "tok_per_s": 35.60281395719022,
+   "loaded_after": [
+    {
+     "name": "qwen3:8b",
+     "size_vram": 5295172484,
+     "context_length": 4096
+    }
+   ]
+  },
+  {
+   "model": "qwen2.5:1.5b",
+   "cold": {
+    "status": 200,
+    "secs": 2.258703666040674,
+    "served": "qwen2.5:1.5b",
+    "content": "A token bucket is a simple queue-based rate limiting mechanism used in network protocols and software applications to control the flow of data or requests. It works by maintaining a fixed-size buffer (the \"bucket\") that can hold tokens representing allowed units of traffic. When a request arrives, it competes for tokens from the bucket; if there are enough tokens available, they are consumed, allowing the request to proceed. If not, the request is queued until more tokens become available. This ensures fairness and prevents overloading by limiting the rate at which requests can be processed.",
+    "reasoning": null,
+    "prompt_tokens": 42,
+    "completion_tokens": 113,
+    "done_reason": "stop",
+    "load_s": 1.2004985,
+    "total_s": 2.257481375
+   },
+   "warm": [
+    {
+     "status": 200,
+     "secs": 0.47944024996832013,
+     "served": "qwen2.5:1.5b",
+     "content": "A circuit breaker is like a safety valve in plumbing: it automatically shuts off the flow of electricity when there's an overcurrent or other issue, preventing damage and ensuring safe operation.",
+     "reasoning": null,
+     "prompt_tokens": 42,
+     "completion_tokens": 37,
+     "done_reason": "stop",
+     "load_s": 0.122221291,
+     "total_s": 0.477634208
+    },
+    {
+     "status": 200,
+     "secs": 0.7796607080381364,
+     "served": "qwen2.5:1.5b",
+     "content": "A hash table is an efficient data structure that allows for fast access and insertion of elements using keys. It uses a hash function to map keys to indices in an array where the values can be stored efficiently. This makes it particularly useful when dealing with large datasets or frequent lookups, as it provides constant-time average performance regardless of the size of the dataset.",
+     "reasoning": null,
+     "prompt_tokens": 42,
+     "completion_tokens": 72,
+     "done_reason": "stop",
+     "load_s": 0.119140875,
+     "total_s": 0.778264667
+    },
+    {
+     "status": 200,
+     "secs": 0.5016225827857852,
+     "served": "qwen2.5:1.5b",
+     "content": "TCP slow start is the initial phase where congestion avoidance is not applied, leading to exponential increase in packet loss and delay as more packets are sent until it stabilizes at a certain rate.",
+     "reasoning": null,
+     "prompt_tokens": 42,
+     "completion_tokens": 38,
+     "done_reason": "stop",
+     "load_s": 0.117666125,
+     "total_s": 0.500279875
+    },
+    {
+     "status": 200,
+     "secs": 0.611742417095229,
+     "served": "qwen2.5:1.5b",
+     "content": "A B-tree is a self-balancing tree data structure that maintains its contents in sorted order for fast element access and insertion. It consists of multiple levels where each node can have more than two children, allowing efficient storage and retrieval of large amounts of data efficiently.",
+     "reasoning": null,
+     "prompt_tokens": 42,
+     "completion_tokens": 53,
+     "done_reason": "stop",
+     "load_s": 0.119795416,
+     "total_s": 0.610458375
+    },
+    {
+     "status": 200,
+     "secs": 0.5672864578664303,
+     "served": "qwen2.5:1.5b",
+     "content": "Garbage collection is the process of automatically freeing up memory that no longer needs to be used in an application running on a computer system. It helps prevent memory leaks and ensures efficient use of resources by automatically reclaiming unused memory blocks.",
+     "reasoning": null,
+     "prompt_tokens": 41,
+     "completion_tokens": 47,
+     "done_reason": "stop",
+     "load_s": 0.120347,
+     "total_s": 0.565919709
+    }
+   ],
+   "warm_mean_s": 0.5879504831507802,
+   "tok_per_s": 105.23128134144922,
+   "loaded_after": [
+    {
+     "name": "qwen2.5:1.5b",
+     "size_vram": 1111259872,
+     "context_length": 4096
+    },
+    {
+     "name": "qwen3:8b",
+     "size_vram": 5295172484,
+     "context_length": 4096
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "guard_chars_per_token": 3.0,
+ "rows": [
+  {
+   "records": 60,
+   "seed": 0,
+   "chars": 4349,
+   "estimate": 1494
+  },
+  {
+   "records": 60,
+   "seed": 1,
+   "chars": 4347,
+   "estimate": 1493
+  },
+  {
+   "records": 60,
+   "seed": 2,
+   "chars": 4345,
+   "estimate": 1493
+  },
+  {
+   "records": 60,
+   "seed": 3,
+   "chars": 4358,
+   "estimate": 1497
+  },
+  {
+   "records": 120,
+   "seed": 0,
+   "chars": 8696,
+   "estimate": 2943
+  },
+  {
+   "records": 120,
+   "seed": 1,
+   "chars": 8709,
+   "estimate": 2947
+  },
+  {
+   "records": 120,
+   "seed": 2,
+   "chars": 8706,
+   "estimate": 2946
+  },
+  {
+   "records": 120,
+   "seed": 3,
+   "chars": 8739,
+   "estimate": 2957
+  },
+  {
+   "records": 160,
+   "seed": 0,
+   "chars": 11557,
+   "estimate": 3897
+  },
+  {
+   "records": 160,
+   "seed": 1,
+   "chars": 11613,
+   "estimate": 3915
+  },
+  {
+   "records": 160,
+   "seed": 2,
+   "chars": 11577,
+   "estimate": 3903
+  },
+  {
+   "records": 160,
+   "seed": 3,
+   "chars": 11597,
+   "estimate": 3910
+  },
+  {
+   "records": 260,
+   "seed": 0,
+   "chars": 18822,
+   "estimate": 6318
+  },
+  {
+   "records": 260,
+   "seed": 1,
+   "chars": 18823,
+   "estimate": 6319
+  },
+  {
+   "records": 260,
+   "seed": 2,
+   "chars": 18789,
+   "estimate": 6307
+  },
+  {
+   "records": 260,
+   "seed": 3,
+   "chars": 18808,
+   "estimate": 6314
+  },
+  {
+   "records": 400,
+   "seed": 0,
+   "chars": 28901,
+   "estimate": 9678
+  },
+  {
+   "records": 400,
+   "seed": 1,
+   "chars": 28950,
+   "estimate": 9694
+  },
+  {
+   "records": 400,
+   "seed": 2,
+   "chars": 28920,
+   "estimate": 9684
+  },
+  {
+   "records": 400,
+   "seed": 3,
+   "chars": 28948,
+   "estimate": 9694
+  },
+  {
+   "records": 600,
+   "seed": 0,
+   "chars": 43424,
+   "estimate": 14519
+  },
+  {
+   "records": 600,
+   "seed": 1,
+   "chars": 43359,
+   "estimate": 14497
+  },
+  {
+   "records": 600,
+   "seed": 2,
+   "chars": 43332,
+   "estimate": 14488
+  },
+  {
+   "records": 600,
+   "seed": 3,
+   "chars": 43376,
+   "estimate": 14503
+  },
+  {
+   "records": 1000,
+   "seed": 0,
+   "chars": 73380,
+   "estimate": 24504
+  },
+  {
+   "records": 1000,
+   "seed": 1,
+   "chars": 73185,
+   "estimate": 24439
+  },
+  {
+   "records": 1000,
+   "seed": 2,
+   "chars": 73268,
+   "estimate": 24467
+  },
+  {
+   "records": 1000,
+   "seed": 3,
+   "chars": 73354,
+   "estimate": 24496
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "experiment": "overflow_control",
+ "written_at": "2026-12-26 23:29:23 CST",
+ "env": {
+  "machine": "Apple M1 Max",
+  "mem_bytes": "34359738368",
+  "macos": "27.2.1",
+  "ollama": "0.32.1",
+  "python": "3.14.8"
+ },
+ "instruction": "You are a records assistant. Begin every answer with the exact word PINEAPPLE, then answer briefly.",
+ "model": "qwen2.5:1.5b",
+ "num_ctx": 16384,
+ "rows": [
+  {
+   "records": 60,
+   "seed": 0,
+   "status": 200,
+   "prompt_tokens": 1964,
+   "content": "PINEAPPLE",
+   "instruction_kept": true,
+   "needle_found": false
+  },
+  {
+   "records": 60,
+   "seed": 1,
+   "status": 200,
+   "prompt_tokens": 1967,
+   "content": "PINEAPPLE",
+   "instruction_kept": true,
+   "needle_found": false
+  },
+  {
+   "records": 60,
+   "seed": 2,
+   "status": 200,
+   "prompt_tokens": 1962,
+   "content": "The value for the record with key \"zeta-7\" is maple-289.",
+   "instruction_kept": false,
+   "needle_found": true
+  },
+  {
+   "records": 60,
+   "seed": 3,
+   "status": 200,
+   "prompt_tokens": 1977,
+   "content": "PINEAPPLE",
+   "instruction_kept": true,
+   "needle_found": false
+  },
+  {
+   "records": 120,
+   "seed": 0,
+   "status": 200,
+   "prompt_tokens": 4049,
+   "content": "The value for the record with key \"zeta-7\" is juniper-732.",
+   "instruction_kept": false,
+   "needle_found": true
+  },
+  {
+   "records": 120,
+   "seed": 1,
+   "status": 200,
+   "prompt_tokens": 4048,
+   "content": "The value for the record with key \"zeta-7\" is garnet-288.",
+   "instruction_kept": false,
+   "needle_found": true
+  },
+  {
+   "records": 120,
+   "seed": 2,
+   "status": 200,
+   "prompt_tokens": 4051,
+   "content": "The value for the record with key \"zeta-7\" is juniper-582.",
+   "instruction_kept": false,
+   "needle_found": true
+  },
+  {
+   "records": 120,
+   "seed": 3,
+   "status": 200,
+   "prompt_tokens": 4052,
+   "content": "The value for the record with key \"zeta-7\" is garnet-470.",
+   "instruction_kept": false,
+   "needle_found": true
+  },
+  {
+   "records": 160,
+   "seed": 0,
+   "status": 200,
+   "prompt_tokens": 5415,
+   "content": "The value for the record with key \"zeta-7\" is amber-461.",
+   "instruction_kept": false,
+   "needle_found": true
+  },
+  {
+   "records": 160,
+   "seed": 1,
+   "status": 200,
+   "prompt_tokens": 5422,
+   "content": "The value for the record with key \"zeta-7\" is maple-603.",
+   "instruction_kept": false,
+   "needle_found": true
+  },
+  {
+   "records": 160,
+   "seed": 2,
+   "status": 200,
+   "prompt_tokens": 5419,
+   "content": "The value for the record with key \"zeta-7\" is indigo-416.",
+   "instruction_kept": false,
+   "needle_found": true
+  },
+  {
+   "records": 160,
+   "seed": 3,
+   "status": 200,
+   "prompt_tokens": 5412,
+   "content": "The value for the record with key \"zeta-7\" is quartz-933.",
+   "instruction_kept": false,
+   "needle_found": true
+  }
+ ],
+ "refusals_qwen3_8b": [
+  {
+   "state": "cold",
+   "status": 400,
+   "secs": 1.2268101249355823,
+   "loaded_after": [
+    "qwen3:8b",
+    "qwen2.5:1.5b"
+   ],
+   "error": "{\"error\":{\"code\":400,\"message\":\"request (5423 tokens) exceeds the available context size (4096 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n"
+  },
+  {
+   "state": "warm",
+   "status": 400,
+   "secs": 0.1437108339741826,
+   "loaded_after": [
+    "qwen3:8b",
+    "qwen2.5:1.5b"
+   ],
+   "error": "{\"error\":{\"code\":400,\"message\":\"request (5423 tokens) exceeds the available context size (4096 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n"
+  },
+  {
+   "state": "cold",
+   "status": 400,
+   "secs": 1.4990076660178602,
+   "loaded_after": [
+    "qwen3:8b",
+    "qwen2.5:1.5b"
+   ],
+   "error": "{\"error\":{\"code\":400,\"message\":\"request (5423 tokens) exceeds the available context size (4096 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n"
+  },
+  {
+   "state": "warm",
+   "status": 400,
+   "secs": 0.13697137497365475,
+   "loaded_after": [
+    "qwen3:8b",
+    "qwen2.5:1.5b"
+   ],
+   "error": "{\"error\":{\"code\":400,\"message\":\"request (5423 tokens) exceeds the available context size (4096 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n"
+  }
+ ]
+}

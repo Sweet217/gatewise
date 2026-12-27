@@ -1,0 +1,1552 @@
+{
+ "experiment": "breaker",
+ "written_at": "2026-12-26 22:29:02 CST",
+ "env": {
+  "machine": "Apple M1 Max",
+  "mem_bytes": "34359738368",
+  "macos": "27.2.1",
+  "ollama": "0.32.1",
+  "python": "3.14.8"
+ },
+ "n": 40,
+ "gap_s": 1.0,
+ "cooldown_s": 15.0,
+ "breaker_on": {
+  "rows": [
+   {
+    "i": 0,
+    "t": 9.578652679920197e-07,
+    "secs": 1.8135878329630941,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 1182
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "t": 1.8136708328966051,
+    "secs": 1.097572916885838,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 477
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "t": 2.911338249919936,
+    "secs": 1.42947879107669,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 809
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "t": 4.340900499839336,
+    "secs": 0.49004887510091066,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 479
+     }
+    ]
+   },
+   {
+    "i": 4,
+    "t": 5.343386291991919,
+    "secs": 0.9869495830498636,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 975
+     }
+    ]
+   },
+   {
+    "i": 5,
+    "t": 6.348216125043109,
+    "secs": 0.5768071669153869,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 568
+     }
+    ]
+   },
+   {
+    "i": 6,
+    "t": 7.352968042017892,
+    "secs": 0.4592388328164816,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 441
+     }
+    ]
+   },
+   {
+    "i": 7,
+    "t": 8.355906332843006,
+    "secs": 0.4822015829849988,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 471
+     }
+    ]
+   },
+   {
+    "i": 8,
+    "t": 9.360137457959354,
+    "secs": 0.8448010839056224,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 830
+     }
+    ]
+   },
+   {
+    "i": 9,
+    "t": 10.367337124887854,
+    "secs": 0.8824212499894202,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 866
+     }
+    ]
+   },
+   {
+    "i": 10,
+    "t": 11.371052833041176,
+    "secs": 0.5755695831030607,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 548
+     }
+    ]
+   },
+   {
+    "i": 11,
+    "t": 12.372646749950945,
+    "secs": 0.5489282920025289,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 535
+     }
+    ]
+   },
+   {
+    "i": 12,
+    "t": 13.381729417014867,
+    "secs": 0.6233173748478293,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 609
+     }
+    ]
+   },
+   {
+    "i": 13,
+    "t": 14.38645533286035,
+    "secs": 0.5513259170111269,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 541
+     }
+    ]
+   },
+   {
+    "i": 14,
+    "t": 15.396476041991264,
+    "secs": 0.4831974159460515,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 470
+     }
+    ]
+   },
+   {
+    "i": 15,
+    "t": 16.406500207958743,
+    "secs": 0.8304511250462383,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 818
+     }
+    ]
+   },
+   {
+    "i": 16,
+    "t": 17.416521499864757,
+    "secs": 0.6460519579704851,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 632
+     }
+    ]
+   },
+   {
+    "i": 17,
+    "t": 18.42679183301516,
+    "secs": 0.6604015829507262,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 639
+     }
+    ]
+   },
+   {
+    "i": 18,
+    "t": 19.43681695801206,
+    "secs": 1.229956166120246,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 605
+     }
+    ]
+   },
+   {
+    "i": 19,
+    "t": 20.66684770793654,
+    "secs": 1.147453875048086,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 603
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 524
+     }
+    ]
+   },
+   {
+    "i": 20,
+    "t": 21.814366291975603,
+    "secs": 1.3094025829341263,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 689
+     }
+    ]
+   },
+   {
+    "i": 21,
+    "t": 23.123831250006333,
+    "secs": 0.6905560418963432,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 679
+     }
+    ]
+   },
+   {
+    "i": 22,
+    "t": 24.133860582951456,
+    "secs": 0.5373669159598649,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 522
+     }
+    ]
+   },
+   {
+    "i": 23,
+    "t": 25.143884625053033,
+    "secs": 0.6686431670095772,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 653
+     }
+    ]
+   },
+   {
+    "i": 24,
+    "t": 26.15158999990672,
+    "secs": 0.5659882919862866,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 550
+     }
+    ]
+   },
+   {
+    "i": 25,
+    "t": 27.1616561668925,
+    "secs": 0.5705906669609249,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 552
+     }
+    ]
+   },
+   {
+    "i": 26,
+    "t": 28.17170974984765,
+    "secs": 0.576406791806221,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 564
+     }
+    ]
+   },
+   {
+    "i": 27,
+    "t": 29.181746166897938,
+    "secs": 0.46451045805588365,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 449
+     }
+    ]
+   },
+   {
+    "i": 28,
+    "t": 30.182578041916713,
+    "secs": 0.37590470793657005,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 358
+     }
+    ]
+   },
+   {
+    "i": 29,
+    "t": 31.186347416834906,
+    "secs": 0.5830331658944488,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 572
+     }
+    ]
+   },
+   {
+    "i": 30,
+    "t": 32.192263416945934,
+    "secs": 0.6444778749719262,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 630
+     }
+    ]
+   },
+   {
+    "i": 31,
+    "t": 33.202307832892984,
+    "secs": 0.7040968749206513,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 686
+     }
+    ]
+   },
+   {
+    "i": 32,
+    "t": 34.20390099985525,
+    "secs": 1.1985200829803944,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 1184
+     }
+    ]
+   },
+   {
+    "i": 33,
+    "t": 35.40248929196969,
+    "secs": 0.492465625051409,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 481
+     }
+    ]
+   },
+   {
+    "i": 34,
+    "t": 36.41252795793116,
+    "secs": 0.816961333155632,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 800
+     }
+    ]
+   },
+   {
+    "i": 35,
+    "t": 37.42256929189898,
+    "secs": 1.097975374897942,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 476
+     }
+    ]
+   },
+   {
+    "i": 36,
+    "t": 38.520694041857496,
+    "secs": 1.2368425000458956,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 603
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 615
+     }
+    ]
+   },
+   {
+    "i": 37,
+    "t": 39.757607124978676,
+    "secs": 1.2033974169753492,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 582
+     }
+    ]
+   },
+   {
+    "i": 38,
+    "t": 40.96109054191038,
+    "secs": 0.5215117910411209,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 506
+     }
+    ]
+   },
+   {
+    "i": 39,
+    "t": 41.96230687503703,
+    "secs": 0.4851566671859473,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "circuit_open",
+      "latency_ms": 0
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 469
+     }
+    ]
+   }
+  ],
+  "mean_s": 0.77758923843503,
+  "p95_s": 1.315406393341254,
+  "calls_to_failing_model": 40,
+  "seconds_spent_on_failing_model": 5.42,
+  "answered": 40
+ },
+ "breaker_off": {
+  "rows": [
+   {
+    "i": 0,
+    "t": 1.708976924419403e-06,
+    "secs": 1.7840838748961687,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 1156
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "t": 1.7841501249931753,
+    "secs": 1.1111066669691354,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 491
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "t": 2.89531895914115,
+    "secs": 1.399661790812388,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 776
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "t": 4.295049792155623,
+    "secs": 1.082655540900305,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 460
+     }
+    ]
+   },
+   {
+    "i": 4,
+    "t": 5.37776687508449,
+    "secs": 1.2068807911127806,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 586
+     }
+    ]
+   },
+   {
+    "i": 5,
+    "t": 6.584714084165171,
+    "secs": 1.163805249845609,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 603
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 537
+     }
+    ]
+   },
+   {
+    "i": 6,
+    "t": 7.748655000003055,
+    "secs": 1.0501301249023527,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 429
+     }
+    ]
+   },
+   {
+    "i": 7,
+    "t": 8.798929458949715,
+    "secs": 1.043871457921341,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 420
+     }
+    ]
+   },
+   {
+    "i": 8,
+    "t": 9.842865708982572,
+    "secs": 1.391170124989003,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 774
+     }
+    ]
+   },
+   {
+    "i": 9,
+    "t": 11.234102542046458,
+    "secs": 1.7166755420621485,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 1093
+     }
+    ]
+   },
+   {
+    "i": 10,
+    "t": 12.950897917151451,
+    "secs": 1.2552939590532333,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 603
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 633
+     }
+    ]
+   },
+   {
+    "i": 11,
+    "t": 14.206268084002659,
+    "secs": 1.2487668751273304,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 603
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 625
+     }
+    ]
+   },
+   {
+    "i": 12,
+    "t": 15.455095125129446,
+    "secs": 1.2854911659378558,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 661
+     }
+    ]
+   },
+   {
+    "i": 13,
+    "t": 16.740666792029515,
+    "secs": 1.217168582836166,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 603
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 595
+     }
+    ]
+   },
+   {
+    "i": 14,
+    "t": 17.95791537500918,
+    "secs": 1.0992174171842635,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 473
+     }
+    ]
+   },
+   {
+    "i": 15,
+    "t": 19.05720016709529,
+    "secs": 1.4830319171305746,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 601
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 866
+     }
+    ]
+   },
+   {
+    "i": 16,
+    "t": 20.540294209029526,
+    "secs": 1.3200413750018924,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 696
+     }
+    ]
+   },
+   {
+    "i": 17,
+    "t": 21.860396250151098,
+    "secs": 1.3375249169766903,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 715
+     }
+    ]
+   },
+   {
+    "i": 18,
+    "t": 23.197992417030036,
+    "secs": 1.4270407499279827,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 807
+     }
+    ]
+   },
+   {
+    "i": 19,
+    "t": 24.62510483409278,
+    "secs": 1.2293355001602322,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 603
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 612
+     }
+    ]
+   },
+   {
+    "i": 20,
+    "t": 25.854504709132016,
+    "secs": 1.3973109580110759,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 600
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 783
+     }
+    ]
+   },
+   {
+    "i": 21,
+    "t": 27.251888667000458,
+    "secs": 1.3938832918647677,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 770
+     }
+    ]
+   },
+   {
+    "i": 22,
+    "t": 28.645840334007517,
+    "secs": 1.2025893339887261,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 580
+     }
+    ]
+   },
+   {
+    "i": 23,
+    "t": 29.848576667020097,
+    "secs": 1.3278376248199493,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 603
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 705
+     }
+    ]
+   },
+   {
+    "i": 24,
+    "t": 31.176517584128305,
+    "secs": 1.59636408300139,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 601
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 973
+     }
+    ]
+   },
+   {
+    "i": 25,
+    "t": 32.773014709120616,
+    "secs": 1.1545180000830442,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 603
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 534
+     }
+    ]
+   },
+   {
+    "i": 26,
+    "t": 33.92765995906666,
+    "secs": 1.3470872920006514,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 601
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 724
+     }
+    ]
+   },
+   {
+    "i": 27,
+    "t": 35.27482662512921,
+    "secs": 1.4986877080518752,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 603
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 880
+     }
+    ]
+   },
+   {
+    "i": 28,
+    "t": 36.773589292075485,
+    "secs": 1.0207310831174254,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 601
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 404
+     }
+    ]
+   },
+   {
+    "i": 29,
+    "t": 37.794394167140126,
+    "secs": 1.238919791067019,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 601
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 618
+     }
+    ]
+   },
+   {
+    "i": 30,
+    "t": 39.03338041715324,
+    "secs": 1.3355834591202438,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 709
+     }
+    ]
+   },
+   {
+    "i": 31,
+    "t": 40.369092292152345,
+    "secs": 1.3572211670689285,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 601
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 735
+     }
+    ]
+   },
+   {
+    "i": 32,
+    "t": 41.72639516694471,
+    "secs": 1.8585000410676003,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 601
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 1241
+     }
+    ]
+   },
+   {
+    "i": 33,
+    "t": 43.584970167139545,
+    "secs": 1.1299474169500172,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 603
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 500
+     }
+    ]
+   },
+   {
+    "i": 34,
+    "t": 44.71499533415772,
+    "secs": 1.46372533403337,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 603
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 841
+     }
+    ]
+   },
+   {
+    "i": 35,
+    "t": 46.17877887515351,
+    "secs": 1.1168784168548882,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 601
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 495
+     }
+    ]
+   },
+   {
+    "i": 36,
+    "t": 47.29573133401573,
+    "secs": 1.2765780000481755,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 659
+     }
+    ]
+   },
+   {
+    "i": 37,
+    "t": 48.572379417018965,
+    "secs": 1.214339999947697,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 590
+     }
+    ]
+   },
+   {
+    "i": 38,
+    "t": 49.786795292049646,
+    "secs": 1.1022861669771373,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 479
+     }
+    ]
+   },
+   {
+    "i": 39,
+    "t": 50.88914291700348,
+    "secs": 1.0847577499225736,
+    "status": 200,
+    "served": "qwen2.5:1.5b",
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "timeout",
+      "latency_ms": 602
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok",
+      "latency_ms": 457
+     }
+    ]
+   }
+  ],
+  "mean_s": 1.2992675135436003,
+  "p95_s": 1.7200459587038492,
+  "calls_to_failing_model": 40,
+  "seconds_spent_on_failing_model": 24.08,
+  "answered": 40
+ }
+}

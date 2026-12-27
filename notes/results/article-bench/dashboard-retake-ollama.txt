@@ -1,0 +1,39 @@
+# Ollama 0.32.1 server log (/opt/homebrew/var/log/ollama.log), lines 120184 to 120674, 2026-12-27 01:05:46 to
+# 01:11:34: the two load calls made directly on Ollama before the dashboard retake (qwen3:32b, then qwen2.5:1.5b) and
+# the first request of the retake burst. Only the time= lines and the request lines are kept, with their original
+# line numbers; nothing else was logged as a request between 01:06:03 and 01:11:34. The home folder in model paths
+# is shown as ~.
+# Model blobs (from the local Ollama manifests): sha256-3291abe7... is qwen3:32b, sha256-183715c4... is qwen2.5:1.5b.
+120184:time=2026-12-27T01:05:46.043-06:00 level=INFO source=sched.go:1158 msg="disabling mmap for llama-server load by default" model=~/.ollama/models/blobs/sha256-3291abe70f16ee9682de7bfae08db5373ea9d6497e614aaad63340ad421d6312 reason=metal_partial_offload
+120185:time=2026-12-27T01:05:46.043-06:00 level=INFO source=server.go:109 msg="using llama-server for model" model=~/.ollama/models/blobs/sha256-3291abe70f16ee9682de7bfae08db5373ea9d6497e614aaad63340ad421d6312
+120186:time=2026-12-27T01:05:46.046-06:00 level=INFO source=llama_server.go:433 msg="starting llama-server" cmd="/opt/homebrew/Cellar/ollama/0.32.1/libexec/lib/ollama/llama-server --model ~/.ollama/models/blobs/sha256-3291abe70f16ee9682de7bfae08db5373ea9d6497e614aaad63340ad421d6312 --port 60030 --host 127.0.0.1 --no-webui --offline -c 4096 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --no-mmap --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on -b 512 -ub 512 --context-shift --keep 4"
+120187:time=2026-12-27T01:05:46.050-06:00 level=INFO source=sched.go:623 msg="system memory" total="32.0 GiB" free="10.6 GiB" free_swap="0 B"
+120188:time=2026-12-27T01:05:46.051-06:00 level=INFO source=sched.go:630 msg="gpu memory" id=0 library=Metal available="24.5 GiB" free="25.0 GiB" minimum="512.0 MiB" overhead="0 B"
+120189:time=2026-12-27T01:05:46.051-06:00 level=INFO source=llama_server.go:1001 msg="loading model via llama-server" model=~/.ollama/models/blobs/sha256-3291abe70f16ee9682de7bfae08db5373ea9d6497e614aaad63340ad421d6312
+120190:time=2026-12-27T01:05:46.051-06:00 level=INFO source=llama_server.go:1248 msg="waiting for llama-server to start responding"
+120191:time=2026-12-27T01:05:46.052-06:00 level=INFO source=llama_server.go:1303 msg="waiting for llama-server to become available" status="llm server not responding"
+120208:time=2026-12-27T01:05:46.304-06:00 level=INFO source=llama_server.go:1303 msg="waiting for llama-server to become available" status="llm server loading model"
+120397:time=2026-12-27T01:06:01.539-06:00 level=INFO source=llama_server.go:1315 msg="llama-server started in 15.49 seconds"
+120398:time=2026-12-27T01:06:01.593-06:00 level=INFO source=images.go:373 msg="template selection" model=registry.ollama.ai/library/qwen3:32b selected=go_template renderer="" parser="" go_template="[completion tools thinking]" chat_template="[tools thinking completion]" harmony=null renderer_parser=null
+120399:time=2026-12-27T01:06:01.594-06:00 level=INFO source=sched.go:739 msg="loaded runners" count=1
+120400:time=2026-12-27T01:06:01.594-06:00 level=INFO source=llama_server.go:1248 msg="waiting for llama-server to start responding"
+120401:time=2026-12-27T01:06:01.594-06:00 level=INFO source=llama_server.go:1315 msg="llama-server started in 15.54 seconds"
+120424:[GIN] 2026/12/27 - 01:06:02 | 200 | 16.154502125s |       127.0.0.1 | POST     "/api/chat"
+120425:time=2026-12-27T01:06:02.241-06:00 level=INFO source=sched.go:1343 msg="updated VRAM based on existing loaded models" gpu=0 library=Metal total="25.0 GiB" available="5.8 GiB"
+120426:time=2026-12-27T01:06:02.273-06:00 level=INFO source=sched.go:568 msg="llama-server model fits alongside existing models" predicted="1.0 GiB" predicted_num_ctx=4096 num_batch=512 available="3.0 GiB" gpu_free="5.8 GiB" system_free="3.0 GiB" system_limited=true
+120427:time=2026-12-27T01:06:02.273-06:00 level=INFO source=server.go:109 msg="using llama-server for model" model=~/.ollama/models/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4
+120428:time=2026-12-27T01:06:02.281-06:00 level=INFO source=llama_server.go:433 msg="starting llama-server" cmd="/opt/homebrew/Cellar/ollama/0.32.1/libexec/lib/ollama/llama-server --model ~/.ollama/models/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4 --port 60102 --host 127.0.0.1 --no-webui --offline -c 4096 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on -b 512 -ub 512 --context-shift --keep 4"
+120429:time=2026-12-27T01:06:02.288-06:00 level=INFO source=sched.go:623 msg="system memory" total="32.0 GiB" free="3.0 GiB" free_swap="0 B"
+120430:time=2026-12-27T01:06:02.288-06:00 level=INFO source=sched.go:630 msg="gpu memory" id=0 library=Metal available="5.3 GiB" free="5.8 GiB" minimum="512.0 MiB" overhead="0 B"
+120431:time=2026-12-27T01:06:02.288-06:00 level=INFO source=llama_server.go:1001 msg="loading model via llama-server" model=~/.ollama/models/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4
+120432:time=2026-12-27T01:06:02.288-06:00 level=INFO source=llama_server.go:1248 msg="waiting for llama-server to start responding"
+120433:time=2026-12-27T01:06:02.288-06:00 level=INFO source=llama_server.go:1303 msg="waiting for llama-server to become available" status="llm server not responding"
+120450:time=2026-12-27T01:06:02.541-06:00 level=INFO source=llama_server.go:1303 msg="waiting for llama-server to become available" status="llm server loading model"
+120645:time=2026-12-27T01:06:03.802-06:00 level=INFO source=llama_server.go:1315 msg="llama-server started in 1.51 seconds"
+120646:time=2026-12-27T01:06:03.839-06:00 level=INFO source=images.go:373 msg="template selection" model=registry.ollama.ai/library/qwen2.5:1.5b selected=go_template renderer="" parser="" go_template="[completion tools]" chat_template="[tools completion]" harmony=null renderer_parser=null
+120647:time=2026-12-27T01:06:03.839-06:00 level=INFO source=sched.go:739 msg="loaded runners" count=2
+120648:time=2026-12-27T01:06:03.839-06:00 level=INFO source=llama_server.go:1248 msg="waiting for llama-server to start responding"
+120649:time=2026-12-27T01:06:03.840-06:00 level=INFO source=llama_server.go:1315 msg="llama-server started in 1.55 seconds"
+120672:[GIN] 2026/12/27 - 01:06:03 | 200 |  1.800422125s |       127.0.0.1 | POST     "/api/chat"
+120673:[GIN] 2026/12/27 - 01:06:03 | 200 |     380.167µs |       127.0.0.1 | GET      "/api/ps"
+120674:[GIN] 2026/12/27 - 01:11:34 | 200 |   14.042041ms |       127.0.0.1 | GET      "/api/ps"

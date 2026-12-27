@@ -1,0 +1,54 @@
+{
+ "ts": 1798341320.6396532,
+ "call_id": "f428bc9f778343bdad4ef326b3858776",
+ "client": "smoke",
+ "prompt_id": "smoke",
+ "prompt_version": "1",
+ "experiment": "smoke",
+ "requested": "auto",
+ "messages_sha256": "23ef245b272725cdc02a654a45525d25141679d97952bc868b0b1e937f49cf6b",
+ "params": {
+  "max_tokens": 300,
+  "temperature": 0.0,
+  "top_p": null,
+  "top_k": null,
+  "seed": 3,
+  "stop": null,
+  "format": null,
+  "think": false,
+  "reasoning_effort": null,
+  "deadline_ms": 20000
+ },
+ "status": 200,
+ "outcome": "fallback",
+ "latency_ms": 13723,
+ "served": "qwen3:8b",
+ "attempts": [
+  {
+   "model": "qwen3:32b",
+   "outcome": "busy",
+   "latency_ms": 0,
+   "detail": "1 calls in flight at about 4.0 s each, then this one (about 4.0 s), would not finish within 4.7 s",
+   "retry_after_ms": 3960,
+   "inflight": 1,
+   "resident": false
+  },
+  {
+   "model": "qwen3:8b",
+   "outcome": "ok",
+   "latency_ms": 13700,
+   "charged": 67,
+   "inflight": 1,
+   "resident": false,
+   "load_s": 12.6453,
+   "queue_s": 0.0015
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 31,
+  "completion_tokens": 36
+ },
+ "done_reason": "stop",
+ "finish_reason": "stop",
+ "think_sent": false
+}

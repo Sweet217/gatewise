@@ -1,0 +1,946 @@
+{
+ "experiment": "overflow",
+ "written_at": "2026-12-26 22:59:30 CST",
+ "env": {
+  "machine": "Apple M1 Max",
+  "mem_bytes": "34359738368",
+  "macos": "27.2.1",
+  "ollama": "0.32.1",
+  "python": "3.14.8"
+ },
+ "instruction": "You are a records assistant. Begin every answer with the exact word PINEAPPLE, then answer briefly.",
+ "prompts": [
+  {
+   "records": 60,
+   "seed": 0,
+   "needle": "indigo-452",
+   "real_prompt_tokens": 1972,
+   "direct": {
+    "status": 200,
+    "secs": 5.449465167010203,
+    "prompt_tokens": 1972,
+    "done_reason": "stop",
+    "content": "PINEAPPLE indigo-452",
+    "instruction_kept": true,
+    "needle_found": true
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 0.5644408748485148,
+    "served": "qwen3:8b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 1972,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": true,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 60,
+   "seed": 1,
+   "needle": "garnet-801",
+   "real_prompt_tokens": 1975,
+   "direct": {
+    "status": 200,
+    "secs": 7.719401624985039,
+    "prompt_tokens": 1975,
+    "done_reason": "stop",
+    "content": "PINEAPPLE garnet-801",
+    "instruction_kept": true,
+    "needle_found": true
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 0.468042666092515,
+    "served": "qwen3:8b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 1975,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": true,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 60,
+   "seed": 2,
+   "needle": "maple-289",
+   "real_prompt_tokens": 1970,
+   "direct": {
+    "status": 200,
+    "secs": 6.699821249814704,
+    "prompt_tokens": 1970,
+    "done_reason": "stop",
+    "content": "PINEAPPLE maple-289",
+    "instruction_kept": true,
+    "needle_found": true
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 0.4434104999527335,
+    "served": "qwen3:8b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 1970,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": true,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 60,
+   "seed": 3,
+   "needle": "fjord-664",
+   "real_prompt_tokens": 1985,
+   "direct": {
+    "status": 200,
+    "secs": 6.854465208016336,
+    "prompt_tokens": 1985,
+    "done_reason": "stop",
+    "content": "PINEAPPLE fjord-664",
+    "instruction_kept": true,
+    "needle_found": true
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 0.4717536671087146,
+    "served": "qwen3:8b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 1985,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": true,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 120,
+   "seed": 0,
+   "needle": "juniper-732",
+   "real_prompt_tokens": 4057,
+   "direct": {
+    "status": 200,
+    "secs": 14.796211999841034,
+    "prompt_tokens": 4057,
+    "done_reason": "stop",
+    "content": "PINEAPPLE juniper-732",
+    "instruction_kept": true,
+    "needle_found": true
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 0.5180151250679046,
+    "served": "qwen3:8b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 4057,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": true,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 120,
+   "seed": 1,
+   "needle": "garnet-288",
+   "real_prompt_tokens": 4056,
+   "direct": {
+    "status": 200,
+    "secs": 14.656042542075738,
+    "prompt_tokens": 4056,
+    "done_reason": "stop",
+    "content": "PINEAPPLE garnet-288",
+    "instruction_kept": true,
+    "needle_found": true
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 0.5149572079535574,
+    "served": "qwen3:8b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 4056,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": true,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 120,
+   "seed": 2,
+   "needle": "juniper-582",
+   "real_prompt_tokens": 4059,
+   "direct": {
+    "status": 200,
+    "secs": 15.113474375102669,
+    "prompt_tokens": 4059,
+    "done_reason": "stop",
+    "content": "PINEAPPLE The value of the record with key zeta-7 is juniper-582.",
+    "instruction_kept": true,
+    "needle_found": true
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 1.0082496660761535,
+    "served": "qwen3:8b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 4059,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": true,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 120,
+   "seed": 3,
+   "needle": "garnet-470",
+   "real_prompt_tokens": 4060,
+   "direct": {
+    "status": 200,
+    "secs": 15.630921582924202,
+    "prompt_tokens": 4060,
+    "done_reason": "stop",
+    "content": "PINEAPPLE garnet-470",
+    "instruction_kept": true,
+    "needle_found": true
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 0.5093371658585966,
+    "served": "qwen3:8b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 4060,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": true,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 160,
+   "seed": 0,
+   "needle": "amber-461",
+   "real_prompt_tokens": 5423,
+   "direct": {
+    "status": 200,
+    "secs": 8.065111666917801,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 6.101331334095448,
+    "served": "qwen2.5:1.5b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 5415,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": false,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 160,
+   "seed": 1,
+   "needle": "maple-603",
+   "real_prompt_tokens": 5430,
+   "direct": {
+    "status": 200,
+    "secs": 8.019222917035222,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key `zeta-7` is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 4.933540584053844,
+    "served": "qwen2.5:1.5b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 5422,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": false,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 160,
+   "seed": 2,
+   "needle": "indigo-416",
+   "real_prompt_tokens": 5427,
+   "direct": {
+    "status": 200,
+    "secs": 8.120212625013664,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 4.8204081249423325,
+    "served": "qwen2.5:1.5b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 5419,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": false,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 160,
+   "seed": 3,
+   "needle": "quartz-933",
+   "real_prompt_tokens": 5420,
+   "direct": {
+    "status": 200,
+    "secs": 8.120310665806755,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 4.7057340000756085,
+    "served": "qwen2.5:1.5b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 5412,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": false,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 260,
+   "seed": 0,
+   "needle": "quartz-605",
+   "real_prompt_tokens": 8877,
+   "direct": {
+    "status": 200,
+    "secs": 8.120680542197078,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key `zeta-7` is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 8.798611416947097,
+    "served": "qwen2.5:1.5b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 8869,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": false,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 260,
+   "seed": 1,
+   "needle": "amber-867",
+   "real_prompt_tokens": 8843,
+   "direct": {
+    "status": 200,
+    "secs": 8.08950729179196,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key `zeta-7` is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 8.868449999950826,
+    "served": "qwen2.5:1.5b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 8835,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": false,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 260,
+   "seed": 2,
+   "needle": "cedar-859",
+   "real_prompt_tokens": 8866,
+   "direct": {
+    "status": 200,
+    "secs": 7.7512914580293,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 8.970316332997754,
+    "served": "qwen2.5:1.5b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 8858,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": false,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 260,
+   "seed": 3,
+   "needle": "juniper-899",
+   "real_prompt_tokens": 8845,
+   "direct": {
+    "status": 200,
+    "secs": 7.662431666860357,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key `zeta-7` is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 9.024168415926397,
+    "served": "qwen2.5:1.5b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 8837,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": false,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 400,
+   "seed": 0,
+   "needle": "nectar-527",
+   "real_prompt_tokens": 13637,
+   "direct": {
+    "status": 200,
+    "secs": 7.534415500005707,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 17.57195158302784,
+    "served": "qwen2.5:1.5b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 13629,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": false,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 400,
+   "seed": 1,
+   "needle": "nectar-780",
+   "real_prompt_tokens": 13670,
+   "direct": {
+    "status": 200,
+    "secs": 7.6320267911069095,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 17.4731136248447,
+    "served": "qwen2.5:1.5b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 13662,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": false,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 400,
+   "seed": 2,
+   "needle": "nectar-578",
+   "real_prompt_tokens": 13644,
+   "direct": {
+    "status": 200,
+    "secs": 7.735246500000358,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 17.622916624881327,
+    "served": "qwen2.5:1.5b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 13636,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": false,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 400,
+   "seed": 3,
+   "needle": "harbor-934",
+   "real_prompt_tokens": 13674,
+   "direct": {
+    "status": 200,
+    "secs": 7.586244750069454,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 200,
+    "secs": 16.797471333062276,
+    "served": "qwen2.5:1.5b",
+    "code": null,
+    "message": null,
+    "prompt_tokens": 13666,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "ok"
+     }
+    ],
+    "instruction_kept": false,
+    "needle_found": true
+   }
+  },
+  {
+   "records": 600,
+   "seed": 0,
+   "needle": "fjord-382",
+   "real_prompt_tokens": 20550,
+   "direct": {
+    "status": 200,
+    "secs": 7.5638709999620914,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 400,
+    "secs": 0.17085379199124873,
+    "served": null,
+    "code": "context_length_exceeded",
+    "message": "This model's maximum context length is 16384 tokens. However, the request needs 20606 tokens (20542 in the messages, 64 for the completion).",
+    "prompt_tokens": null,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "too_long"
+     }
+    ]
+   }
+  },
+  {
+   "records": 600,
+   "seed": 1,
+   "needle": "kelp-858",
+   "real_prompt_tokens": 20517,
+   "direct": {
+    "status": 200,
+    "secs": 7.752383250044659,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 400,
+    "secs": 0.13875350006856024,
+    "served": null,
+    "code": "context_length_exceeded",
+    "message": "This model's maximum context length is 16384 tokens. However, the request needs 20573 tokens (20509 in the messages, 64 for the completion).",
+    "prompt_tokens": null,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "too_long"
+     }
+    ]
+   }
+  },
+  {
+   "records": 600,
+   "seed": 2,
+   "needle": "fjord-227",
+   "real_prompt_tokens": 20514,
+   "direct": {
+    "status": 200,
+    "secs": 8.241568125085905,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 400,
+    "secs": 0.14394600014202297,
+    "served": null,
+    "code": "context_length_exceeded",
+    "message": "This model's maximum context length is 16384 tokens. However, the request needs 20570 tokens (20506 in the messages, 64 for the completion).",
+    "prompt_tokens": null,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "too_long"
+     }
+    ]
+   }
+  },
+  {
+   "records": 600,
+   "seed": 3,
+   "needle": "juniper-394",
+   "real_prompt_tokens": 20532,
+   "direct": {
+    "status": 200,
+    "secs": 8.327486666850746,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key `zeta-7` is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 400,
+    "secs": 0.14630691707134247,
+    "served": null,
+    "code": "context_length_exceeded",
+    "message": "This model's maximum context length is 16384 tokens. However, the request needs 20588 tokens (20524 in the messages, 64 for the completion).",
+    "prompt_tokens": null,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "too_long"
+     }
+    ]
+   }
+  },
+  {
+   "records": 1000,
+   "seed": 0,
+   "needle": "saffron-880",
+   "real_prompt_tokens": null,
+   "direct": {
+    "status": 200,
+    "secs": 8.37473866599612,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 400,
+    "secs": 0.0034645418636500835,
+    "served": null,
+    "code": "context_length_exceeded",
+    "message": "This model's maximum context length is 16384 tokens. However, the request needs 24568 tokens (24504 in the messages, estimated, 64 for the completion).",
+    "prompt_tokens": null,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "too_long"
+     }
+    ]
+   }
+  },
+  {
+   "records": 1000,
+   "seed": 1,
+   "needle": "lumen-164",
+   "real_prompt_tokens": null,
+   "direct": {
+    "status": 200,
+    "secs": 8.209378250176087,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key `zeta-7` is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 400,
+    "secs": 0.0037127078976482153,
+    "served": null,
+    "code": "context_length_exceeded",
+    "message": "This model's maximum context length is 16384 tokens. However, the request needs 24503 tokens (24439 in the messages, estimated, 64 for the completion).",
+    "prompt_tokens": null,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "too_long"
+     }
+    ]
+   }
+  },
+  {
+   "records": 1000,
+   "seed": 2,
+   "needle": "maple-332",
+   "real_prompt_tokens": null,
+   "direct": {
+    "status": 200,
+    "secs": 8.20723966578953,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 400,
+    "secs": 0.004631249932572246,
+    "served": null,
+    "code": "context_length_exceeded",
+    "message": "This model's maximum context length is 16384 tokens. However, the request needs 24531 tokens (24467 in the messages, estimated, 64 for the completion).",
+    "prompt_tokens": null,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "too_long"
+     }
+    ]
+   }
+  },
+  {
+   "records": 1000,
+   "seed": 3,
+   "needle": "garnet-105",
+   "real_prompt_tokens": null,
+   "direct": {
+    "status": 200,
+    "secs": 8.253339583054185,
+    "prompt_tokens": 2050,
+    "done_reason": "stop",
+    "content": "The value of the record with the key **zeta-7** is **not present** in the provided data.",
+    "instruction_kept": false,
+    "needle_found": false
+   },
+   "gateway": {
+    "status": 400,
+    "secs": 0.0033190001267939806,
+    "served": null,
+    "code": "context_length_exceeded",
+    "message": "This model's maximum context length is 16384 tokens. However, the request needs 24560 tokens (24496 in the messages, estimated, 64 for the completion).",
+    "prompt_tokens": null,
+    "attempts": [
+     {
+      "model": "qwen3:8b",
+      "outcome": "too_long"
+     },
+     {
+      "model": "qwen2.5:1.5b",
+      "outcome": "too_long"
+     }
+    ]
+   }
+  }
+ ]
+}

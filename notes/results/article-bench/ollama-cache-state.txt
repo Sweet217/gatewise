@@ -1,0 +1,21 @@
+# Ollama 0.32.1 server log (/opt/homebrew/var/log/ollama.log), lines 57627 to 57644, 2026-12-26 23:00:45 during the
+# estimator run: the request that finished at 23:00:45 and the prompt cache update after it ("cache state: 11 prompts,
+# 1573.730 MiB (limits: 8192.000 MiB ...)"), with their original line numbers. Copied as printed.
+57627:[GIN] 2026/12/26 - 23:00:45 | 200 |    21.853184s |       127.0.0.1 | POST     "/api/chat"
+57628:slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 2622599239454
+57629:srv  get_availabl: updating prompt cache
+57630:srv   prompt_save:  - saving prompt with length 5284, total state size = 394.813 MiB (draft: 0.000 MiB)
+57631:srv          load:  - looking for better prompt, base f_keep = 0.001, sim = 0.001
+57632:srv        update:  - cache state: 11 prompts, 1573.730 MiB (limits: 8192.000 MiB, 32768 tokens, 109637 est)
+57633:srv        update:    - prompt 0x7c2491e810:    1709 tokens, checkpoints:  0,   127.695 MiB
+57634:srv        update:    - prompt 0x7c2491e8b0:    1631 tokens, checkpoints:  0,   121.867 MiB
+57635:srv        update:    - prompt 0x7c2491e950:    1468 tokens, checkpoints:  0,   109.688 MiB
+57636:srv        update:    - prompt 0x7c2491e9f0:    1718 tokens, checkpoints:  0,   128.367 MiB
+57637:srv        update:    - prompt 0x7c2491ea90:    1533 tokens, checkpoints:  0,   114.544 MiB
+57638:srv        update:    - prompt 0x7c2491eb30:    1372 tokens, checkpoints:  0,   102.515 MiB
+57639:srv        update:    - prompt 0x7c2491ebd0:    1527 tokens, checkpoints:  0,   114.096 MiB
+57640:srv        update:    - prompt 0x7c2491ec70:    1568 tokens, checkpoints:  0,   117.159 MiB
+57641:srv        update:    - prompt 0x7c2491ed10:    1654 tokens, checkpoints:  0,   123.585 MiB
+57642:srv        update:    - prompt 0x7c2491edb0:    1598 tokens, checkpoints:  0,   119.401 MiB
+57643:srv        update:    - prompt 0x7c2491ee50:    5284 tokens, checkpoints:  0,   394.813 MiB
+57644:srv  get_availabl: prompt cache update took 46.48 ms

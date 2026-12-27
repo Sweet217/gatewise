@@ -1,0 +1,2254 @@
+{
+ "experiment": "burst32",
+ "written_at": "2026-12-26 23:07:27 CST",
+ "env": {
+  "machine": "Apple M1 Max",
+  "mem_bytes": "34359738368",
+  "macos": "27.2.1",
+  "ollama": "0.32.1",
+  "python": "3.14.8"
+ },
+ "chain": [
+  "qwen3:32b",
+  "qwen3:8b",
+  "qwen2.5:1.5b"
+ ],
+ "n": 8,
+ "deadline_s": 20.0,
+ "max_tokens": 128,
+ "setups": {
+  "no_exclusive": [
+   {
+    "rep": 0,
+    "rows": [
+     {
+      "status": 200,
+      "secs": 13.60481383302249,
+      "retry_after": null,
+      "served": "qwen3:8b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 11.3 s each, then this one (about 11.3 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 11327
+       },
+       {
+        "charged": 76,
+        "inflight": 1,
+        "latency_ms": 13564,
+        "load_s": 12.2436,
+        "model": "qwen3:8b",
+        "outcome": "ok",
+        "queue_s": 0.002,
+        "resident": false
+       }
+      ],
+      "usage": {
+       "completion_tokens": 47,
+       "prompt_tokens": 29,
+       "total_tokens": 76
+      },
+      "finish": "stop",
+      "content": "A token bucket is a networking mechanism that controls data transmission by allowing a certain amount of data to be sent based on available \"tokens.\" It helps manage bandwidth and ensures fair usage by limiting the rate at which data can be sent.",
+      "reasoning": null,
+      "i": 0,
+      "start": 0.0003119169268757105,
+      "end": 13.605242416961119
+     },
+     {
+      "status": 200,
+      "secs": 3.0841143331490457,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 11.3 s each, then this one (about 11.3 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 11327
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1445
+       },
+       {
+        "charged": 79,
+        "inflight": 1,
+        "latency_ms": 3041,
+        "load_s": 0.2686,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 1.8272,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 37,
+       "prompt_tokens": 42,
+       "total_tokens": 79
+      },
+      "finish": "stop",
+      "content": "A circuit breaker is like a safety valve in plumbing: it automatically shuts off the flow of electricity when there's an overcurrent or other issue, preventing damage and ensuring safe operation.",
+      "reasoning": null,
+      "i": 1,
+      "start": 0.00041566696017980576,
+      "end": 3.0846272921189666
+     },
+     {
+      "status": 200,
+      "secs": 8.198358332971111,
+      "retry_after": null,
+      "served": "qwen3:32b",
+      "fallback": false,
+      "attempts": [
+       {
+        "charged": 80,
+        "inflight": 0,
+        "latency_ms": 8149,
+        "load_s": 0.2756,
+        "model": "qwen3:32b",
+        "outcome": "ok",
+        "queue_s": 0.0044,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 51,
+       "prompt_tokens": 29,
+       "total_tokens": 80
+      },
+      "finish": "stop",
+      "content": "A hash table is a data structure that stores key-value pairs, allowing for fast lookups, insertions, and deletions. It uses a hash function to compute an index into an array where the value is stored, making operations typically very efficient.",
+      "reasoning": null,
+      "i": 2,
+      "start": 0.0004892919678241014,
+      "end": 8.198928416939452
+     },
+     {
+      "status": 200,
+      "secs": 17.509663874981925,
+      "retry_after": null,
+      "served": "qwen3:8b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 11.3 s each, then this one (about 11.3 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 11327
+       },
+       {
+        "charged": 85,
+        "inflight": 3,
+        "latency_ms": 17469,
+        "load_s": 12.2447,
+        "model": "qwen3:8b",
+        "outcome": "ok",
+        "queue_s": 3.6936,
+        "resident": false
+       }
+      ],
+      "usage": {
+       "completion_tokens": 56,
+       "prompt_tokens": 29,
+       "total_tokens": 85
+      },
+      "finish": "stop",
+      "content": "TCP slow start is a mechanism that gradually increases the amount of data sent over a network connection to avoid overwhelming the network. It starts by sending a small amount of data and doubles the amount sent with each acknowledgment received, until it reaches a predefined threshold or the network's capacity.",
+      "reasoning": null,
+      "i": 3,
+      "start": 0.0011229999363422394,
+      "end": 17.510849416954443
+     },
+     {
+      "status": 200,
+      "secs": 1.283343750052154,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 11.3 s each, then this one (about 11.3 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 11327
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1445
+       },
+       {
+        "charged": 95,
+        "inflight": 2,
+        "latency_ms": 1232,
+        "load_s": 0.259,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 0.0011,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 53,
+       "prompt_tokens": 42,
+       "total_tokens": 95
+      },
+      "finish": "stop",
+      "content": "A B-tree is a self-balancing tree data structure that maintains its contents in sorted order for fast element access and insertion. It consists of multiple levels where each node can have more than two children, allowing efficient storage and retrieval of large amounts of data efficiently.",
+      "reasoning": null,
+      "i": 4,
+      "start": 0.0014899580273777246,
+      "end": 1.2851083748973906
+     },
+     {
+      "status": 200,
+      "secs": 2.142610792070627,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 11.3 s each, then this one (about 11.3 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 11327
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1445
+       },
+       {
+        "charged": 88,
+        "inflight": 0,
+        "latency_ms": 2099,
+        "load_s": 0.268,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 0.96,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 47,
+       "prompt_tokens": 41,
+       "total_tokens": 88
+      },
+      "finish": "stop",
+      "content": "Garbage collection is the process of automatically freeing up memory that no longer needs to be used in an application running on a computer system. It helps prevent memory leaks and ensures efficient use of resources by automatically reclaiming unused memory blocks.",
+      "reasoning": null,
+      "i": 5,
+      "start": 0.0007805000059306622,
+      "end": 2.1435602500569075
+     },
+     {
+      "status": 200,
+      "secs": 14.857393624959514,
+      "retry_after": null,
+      "served": "qwen3:8b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 11.3 s each, then this one (about 11.3 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 11327
+       },
+       {
+        "charged": 73,
+        "inflight": 0,
+        "latency_ms": 14819,
+        "load_s": 12.2465,
+        "model": "qwen3:8b",
+        "outcome": "ok",
+        "queue_s": 1.3182,
+        "resident": false
+       }
+      ],
+      "usage": {
+       "completion_tokens": 45,
+       "prompt_tokens": 28,
+       "total_tokens": 73
+      },
+      "finish": "stop",
+      "content": "A mutex, short for \"mutual exclusion,\" is a mechanism that ensures only one thread or process can access a shared resource at a time. It prevents race conditions by locking the resource until the current user releases it.",
+      "reasoning": null,
+      "i": 6,
+      "start": 0.0019203750416636467,
+      "end": 14.859378667082638
+     },
+     {
+      "status": 200,
+      "secs": 15.977902999846265,
+      "retry_after": null,
+      "served": "qwen3:8b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 11.3 s each, then this one (about 11.3 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 11327
+       },
+       {
+        "charged": 68,
+        "inflight": 2,
+        "latency_ms": 15939,
+        "load_s": 12.2447,
+        "model": "qwen3:8b",
+        "outcome": "ok",
+        "queue_s": 2.5712,
+        "resident": false
+       }
+      ],
+      "usage": {
+       "completion_tokens": 40,
+       "prompt_tokens": 28,
+       "total_tokens": 68
+      },
+      "finish": "stop",
+      "content": "DNS caching is the process of storing recently resolved domain names and their corresponding IP addresses to speed up future lookups. This reduces the need to repeatedly query DNS servers, improving internet performance and efficiency.",
+      "reasoning": null,
+      "i": 7,
+      "start": 0.0012831250205636024,
+      "end": 15.979254208039492
+     }
+    ],
+    "summary": {
+     "n": 8,
+     "answered": 8,
+     "answered_in_deadline": 8,
+     "goodput": 1.0,
+     "statuses": {
+      "200": 8
+     },
+     "served": {
+      "qwen3:8b": 4,
+      "qwen2.5:1.5b": 3,
+      "qwen3:32b": 1
+     },
+     "p50_s": 10.9015860829968,
+     "p95_s": 16.973547568684445,
+     "max_s": 17.509663874981925
+    },
+    "loaded_before": [
+     {
+      "name": "qwen2.5:1.5b",
+      "size_vram": 1111259872,
+      "context_length": 4096
+     },
+     {
+      "name": "qwen3:32b",
+      "size_vram": 20527437577,
+      "context_length": 4096
+     }
+    ],
+    "loaded_after": [
+     {
+      "name": "qwen3:8b",
+      "size_vram": 5645229096,
+      "context_length": 4096
+     }
+    ],
+    "drain_s": 0.0029734999407082796
+   },
+   {
+    "rep": 1,
+    "rows": [
+     {
+      "status": 200,
+      "secs": 14.182477416004986,
+      "retry_after": null,
+      "served": "qwen3:8b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.6 s each, then this one (about 10.6 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10635
+       },
+       {
+        "charged": 79,
+        "inflight": 0,
+        "latency_ms": 14155,
+        "load_s": 12.6012,
+        "model": "qwen3:8b",
+        "outcome": "ok",
+        "queue_s": 0.0024,
+        "resident": false
+       }
+      ],
+      "usage": {
+       "completion_tokens": 50,
+       "prompt_tokens": 29,
+       "total_tokens": 79
+      },
+      "finish": "stop",
+      "content": "A Bloom filter is a space-efficient data structure that tells you whether an element is possibly in a set or definitely not in the set. It uses multiple hash functions to track elements, allowing for fast membership queries with a small chance of false positives.",
+      "reasoning": null,
+      "i": 0,
+      "start": 0.00017399992793798447,
+      "end": 14.182783249998465
+     },
+     {
+      "status": 200,
+      "secs": 15.586905124830082,
+      "retry_after": null,
+      "served": "qwen3:8b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.6 s each, then this one (about 10.6 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10635
+       },
+       {
+        "charged": 77,
+        "inflight": 2,
+        "latency_ms": 15557,
+        "load_s": 12.5968,
+        "model": "qwen3:8b",
+        "outcome": "ok",
+        "queue_s": 1.5524,
+        "resident": false
+       }
+      ],
+      "usage": {
+       "completion_tokens": 49,
+       "prompt_tokens": 28,
+       "total_tokens": 77
+      },
+      "finish": "stop",
+      "content": "Consistent hashing is a distributed data storage technique that minimizes the number of data movements when nodes are added or removed. It maps both data and servers to points on a circle, ensuring that data is distributed evenly and efficiently across the network.",
+      "reasoning": null,
+      "i": 1,
+      "start": 0.0003125830553472042,
+      "end": 15.587283625034615
+     },
+     {
+      "status": 200,
+      "secs": 1.073368125129491,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.6 s each, then this one (about 10.6 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10635
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1372
+       },
+       {
+        "charged": 84,
+        "inflight": 0,
+        "latency_ms": 1042,
+        "load_s": 0.2032,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 0.0028,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 41,
+       "prompt_tokens": 43,
+       "total_tokens": 84
+      },
+      "finish": "stop",
+      "content": "A load balancer distributes network traffic across multiple servers to improve performance and availability. It ensures that requests are evenly distributed among the backend servers, balancing the workload and reducing the load on any single server.",
+      "reasoning": null,
+      "i": 2,
+      "start": 0.0019206248689442873,
+      "end": 1.0753962909802794
+     },
+     {
+      "status": 200,
+      "secs": 16.96067316713743,
+      "retry_after": null,
+      "served": "qwen3:8b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.6 s each, then this one (about 10.6 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10635
+       },
+       {
+        "charged": 80,
+        "inflight": 3,
+        "latency_ms": 16930,
+        "load_s": 12.585,
+        "model": "qwen3:8b",
+        "outcome": "ok",
+        "queue_s": 2.9567,
+        "resident": false
+       }
+      ],
+      "usage": {
+       "completion_tokens": 49,
+       "prompt_tokens": 31,
+       "total_tokens": 80
+      },
+      "finish": "stop",
+      "content": "An index in a database is like a book's table of contents, allowing the database to find data quickly without scanning the entire table. It improves the speed of data retrieval operations but can slow down write operations, such as inserts and updates.",
+      "reasoning": null,
+      "i": 3,
+      "start": 0.001182790845632553,
+      "end": 16.9619179579895
+     },
+     {
+      "status": 200,
+      "secs": 2.638598999939859,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.6 s each, then this one (about 10.6 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10635
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1372
+       },
+       {
+        "charged": 92,
+        "inflight": 1,
+        "latency_ms": 2588,
+        "load_s": 0.1904,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 1.4476,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 51,
+       "prompt_tokens": 41,
+       "total_tokens": 92
+      },
+      "finish": "stop",
+      "content": "Backpressure is when the flow of data into a system slows down due to congestion or inefficiency in downstream processing, causing delays and potentially leading to overflow issues. It's important for engineers to manage this effectively to prevent performance degradation and ensure smooth operation.",
+      "reasoning": null,
+      "i": 4,
+      "start": 0.0006159578915685415,
+      "end": 2.639343832852319
+     },
+     {
+      "status": 200,
+      "secs": 18.32819954212755,
+      "retry_after": null,
+      "served": "qwen3:8b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.6 s each, then this one (about 10.6 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10635
+       },
+       {
+        "charged": 78,
+        "inflight": 1,
+        "latency_ms": 18301,
+        "load_s": 12.6017,
+        "model": "qwen3:8b",
+        "outcome": "ok",
+        "queue_s": 4.3287,
+        "resident": false
+       }
+      ],
+      "usage": {
+       "completion_tokens": 48,
+       "prompt_tokens": 30,
+       "total_tokens": 78
+      },
+      "finish": "stop",
+      "content": "A write-ahead log (WAL) is a mechanism that records all changes to a database before they are applied to the actual data storage. This ensures data integrity and allows the system to recover from failures by replaying the log entries.",
+      "reasoning": null,
+      "i": 5,
+      "start": 0.0008784160017967224,
+      "end": 18.329144249903038
+     },
+     {
+      "status": 200,
+      "secs": 1.68397745792754,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.6 s each, then this one (about 10.6 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10635
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1372
+       },
+       {
+        "charged": 75,
+        "inflight": 2,
+        "latency_ms": 1649,
+        "load_s": 0.1896,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 0.838,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 33,
+       "prompt_tokens": 42,
+       "total_tokens": 75
+      },
+      "finish": "stop",
+      "content": "A CPU cache is like a small storage area inside the computer's central processing unit that temporarily holds frequently used data and instructions for faster access compared to main memory.",
+      "reasoning": null,
+      "i": 6,
+      "start": 0.0018000828567892313,
+      "end": 1.6858477909117937
+     },
+     {
+      "status": 200,
+      "secs": 8.396315291989595,
+      "retry_after": null,
+      "served": "qwen3:32b",
+      "fallback": false,
+      "attempts": [
+       {
+        "charged": 78,
+        "inflight": 0,
+        "latency_ms": 8357,
+        "load_s": 0.2051,
+        "model": "qwen3:32b",
+        "outcome": "ok",
+        "queue_s": 0.0049,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 49,
+       "prompt_tokens": 29,
+       "total_tokens": 78
+      },
+      "finish": "stop",
+      "content": "A race condition occurs when the behavior of a program depends on the timing or sequence of events, such as the order in which threads or processes access shared data. This can lead to unpredictable or incorrect results if the operations aren't properly synchronized.",
+      "reasoning": null,
+      "i": 7,
+      "start": 0.0013245828449726105,
+      "end": 8.397718207910657
+     }
+    ],
+    "summary": {
+     "n": 8,
+     "answered": 8,
+     "answered_in_deadline": 8,
+     "goodput": 1.0,
+     "statuses": {
+      "200": 8
+     },
+     "served": {
+      "qwen3:8b": 4,
+      "qwen2.5:1.5b": 3,
+      "qwen3:32b": 1
+     },
+     "p50_s": 11.28939635399729,
+     "p95_s": 17.849565310881008,
+     "max_s": 18.32819954212755
+    },
+    "loaded_before": [
+     {
+      "name": "qwen2.5:1.5b",
+      "size_vram": 1111259872,
+      "context_length": 4096
+     },
+     {
+      "name": "qwen3:32b",
+      "size_vram": 20965018827,
+      "context_length": 4096
+     }
+    ],
+    "loaded_after": [
+     {
+      "name": "qwen3:8b",
+      "size_vram": 5645229096,
+      "context_length": 4096
+     }
+    ],
+    "drain_s": 0.0006922499742358923
+   },
+   {
+    "rep": 2,
+    "rows": [
+     {
+      "status": 200,
+      "secs": 17.05151320900768,
+      "retry_after": null,
+      "served": "qwen3:8b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.1 s each, then this one (about 10.1 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10137
+       },
+       {
+        "charged": 80,
+        "inflight": 0,
+        "latency_ms": 17021,
+        "load_s": 13.5793,
+        "model": "qwen3:8b",
+        "outcome": "ok",
+        "queue_s": 2.0166,
+        "resident": false
+       }
+      ],
+      "usage": {
+       "completion_tokens": 52,
+       "prompt_tokens": 28,
+       "total_tokens": 80
+      },
+      "finish": "stop",
+      "content": "Eventual consistency is a model where data across a distributed system may not be immediately synchronized, but will eventually reach the same state if no further updates are made. It prioritizes availability and partition tolerance over strict consistency, making it suitable for large-scale systems.",
+      "reasoning": null,
+      "i": 0,
+      "start": 0.00017441692762076855,
+      "end": 17.05179762491025
+     },
+     {
+      "status": 200,
+      "secs": 15.637254749890417,
+      "retry_after": null,
+      "served": "qwen3:8b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.1 s each, then this one (about 10.1 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10137
+       },
+       {
+        "charged": 102,
+        "inflight": 3,
+        "latency_ms": 15603,
+        "load_s": 13.5846,
+        "model": "qwen3:8b",
+        "outcome": "ok",
+        "queue_s": 0.0026,
+        "resident": false
+       }
+      ],
+      "usage": {
+       "completion_tokens": 74,
+       "prompt_tokens": 28,
+       "total_tokens": 102
+      },
+      "finish": "stop",
+      "content": "A heap is a data structure where each parent node is either greater than or equal to (max-heap) or less than or equal to (min-heap) its child nodes, ensuring the root holds the maximum or minimum value. It is commonly used for efficiently retrieving the largest or smallest element, and it can be implemented using an array or a tree structure.",
+      "reasoning": null,
+      "i": 1,
+      "start": 0.0008212078828364611,
+      "end": 15.638217832893133
+     },
+     {
+      "status": 200,
+      "secs": 3.2421293340157717,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.1 s each, then this one (about 10.1 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10137
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1394
+       },
+       {
+        "charged": 94,
+        "inflight": 1,
+        "latency_ms": 3180,
+        "load_s": 0.2254,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 1.1491,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 52,
+       "prompt_tokens": 42,
+       "total_tokens": 94
+      },
+      "finish": "stop",
+      "content": "A message queue is like a mailbox for messages that allows multiple processes or applications to send and receive messages without directly interacting with each other. It's useful in scenarios where you need to decouple components, handle asynchronous communication, or distribute tasks across different systems.",
+      "reasoning": null,
+      "i": 2,
+      "start": 0.0020129168406128883,
+      "end": 3.2462434580083936
+     },
+     {
+      "status": 200,
+      "secs": 10.724199374904856,
+      "retry_after": null,
+      "served": "qwen3:32b",
+      "fallback": false,
+      "attempts": [
+       {
+        "charged": 90,
+        "inflight": 0,
+        "latency_ms": 10686,
+        "load_s": 0.2356,
+        "model": "qwen3:32b",
+        "outcome": "ok",
+        "queue_s": 0.0056,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 62,
+       "prompt_tokens": 28,
+       "total_tokens": 90
+      },
+      "finish": "stop",
+      "content": "Rate limiting is a technique used to control how often a user or system can perform an action, like making API requests, to prevent abuse or overload. It works by setting a maximum number of allowed requests within a specific time window, and once that limit is reached, further requests are either delayed or denied.",
+      "reasoning": null,
+      "i": 3,
+      "start": 0.0004959579091519117,
+      "end": 10.724811041960493
+     },
+     {
+      "status": 200,
+      "secs": 18.19107333291322,
+      "retry_after": null,
+      "served": "qwen3:8b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.1 s each, then this one (about 10.1 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10137
+       },
+       {
+        "charged": 69,
+        "inflight": 2,
+        "latency_ms": 18157,
+        "load_s": 13.581,
+        "model": "qwen3:8b",
+        "outcome": "ok",
+        "queue_s": 3.4296,
+        "resident": false
+       }
+      ],
+      "usage": {
+       "completion_tokens": 41,
+       "prompt_tokens": 28,
+       "total_tokens": 69
+      },
+      "finish": "stop",
+      "content": "A semaphore is a synchronization tool used to control access to shared resources in a multi-threaded environment. It works by maintaining a count that indicates how many threads can access a resource at the same time.",
+      "reasoning": null,
+      "i": 4,
+      "start": 0.0005559579003602266,
+      "end": 18.19170608301647
+     },
+     {
+      "status": 200,
+      "secs": 1.4216078750323504,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.1 s each, then this one (about 10.1 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10137
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1394
+       },
+       {
+        "charged": 104,
+        "inflight": 2,
+        "latency_ms": 1378,
+        "load_s": 0.2174,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 0.0022,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 63,
+       "prompt_tokens": 41,
+       "total_tokens": 104
+      },
+      "finish": "stop",
+      "content": "A Trie is a data structure that efficiently stores and retrieves strings using a tree-like structure where each node represents a character in the string. It allows for quick lookups by traversing through the nodes based on characters found in the input string. This makes it particularly useful for applications like autocomplete suggestions or prefix searches.",
+      "reasoning": null,
+      "i": 5,
+      "start": 0.0009926250204443932,
+      "end": 1.4228047498036176
+     },
+     {
+      "status": 200,
+      "secs": 19.821057791123167,
+      "retry_after": null,
+      "served": "qwen3:8b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.1 s each, then this one (about 10.1 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10137
+       },
+       {
+        "charged": 76,
+        "inflight": 1,
+        "latency_ms": 19789,
+        "load_s": 13.5809,
+        "model": "qwen3:8b",
+        "outcome": "ok",
+        "queue_s": 4.5688,
+        "resident": false
+       }
+      ],
+      "usage": {
+       "completion_tokens": 47,
+       "prompt_tokens": 29,
+       "total_tokens": 76
+      },
+      "finish": "stop",
+      "content": "Copy-on-write is a technique where a process delays copying data until it is actually modified, allowing multiple processes to share the same memory until a write occurs. This optimizes memory usage and improves efficiency by avoiding unnecessary duplication of data.",
+      "reasoning": null,
+      "i": 6,
+      "start": 0.0018565829377621412,
+      "end": 19.823037332855165
+     },
+     {
+      "status": 200,
+      "secs": 5.8033817920368165,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "1 calls in flight at about 10.1 s each, then this one (about 10.1 s), would not finish within 20.0 s",
+        "inflight": 1,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 10137
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1394
+       },
+       {
+        "charged": 97,
+        "inflight": 0,
+        "latency_ms": 5754,
+        "load_s": 0.2271,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 2.9755,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 56,
+       "prompt_tokens": 41,
+       "total_tokens": 97
+      },
+      "finish": "stop",
+      "content": "A deadlock occurs when multiple processes or threads are waiting for each other to release resources they need, leading to an infinite loop where no progress can be made. This situation is often caused by circular wait dependencies between the processes and can only be resolved through intervention from outside the system.",
+      "reasoning": null,
+      "i": 7,
+      "start": 0.0011523750144988298,
+      "end": 5.804934207815677
+     }
+    ],
+    "summary": {
+     "n": 8,
+     "answered": 8,
+     "answered_in_deadline": 8,
+     "goodput": 1.0,
+     "statuses": {
+      "200": 8
+     },
+     "served": {
+      "qwen3:8b": 4,
+      "qwen2.5:1.5b": 3,
+      "qwen3:32b": 1
+     },
+     "p50_s": 13.180727062397636,
+     "p95_s": 19.250563230749687,
+     "max_s": 19.821057791123167
+    },
+    "loaded_before": [
+     {
+      "name": "qwen2.5:1.5b",
+      "size_vram": 1111259872,
+      "context_length": 4096
+     },
+     {
+      "name": "qwen3:32b",
+      "size_vram": 20965018827,
+      "context_length": 4096
+     }
+    ],
+    "loaded_after": [
+     {
+      "name": "qwen3:8b",
+      "size_vram": 5295172484,
+      "context_length": 4096
+     }
+    ],
+    "drain_s": 0.0012079579755663872
+   }
+  ],
+  "exclusive_32b_8b": [
+   {
+    "rep": 0,
+    "rows": [
+     {
+      "status": 429,
+      "secs": 0.045822333078831434,
+      "retry_after": "1",
+      "code": "rate_limit_exceeded",
+      "message": "every model that could take this request is busy or out of capacity",
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 9.5 s each, then this one (about 9.5 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 9518
+       },
+       {
+        "detail": "would wait about 22.2 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen2.5:1.5b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 939
+       }
+      ],
+      "i": 0,
+      "start": 0.00027112499810755253,
+      "end": 0.0463618750218302
+     },
+     {
+      "status": 200,
+      "secs": 2.3484649159945548,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 9.5 s each, then this one (about 9.5 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 9518
+       },
+       {
+        "detail": "would wait about 22.2 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "charged": 79,
+        "inflight": 1,
+        "latency_ms": 2296,
+        "load_s": 0.1733,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 1.3804,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 37,
+       "prompt_tokens": 42,
+       "total_tokens": 79
+      },
+      "finish": "stop",
+      "content": "A circuit breaker is like a safety valve in plumbing: it automatically shuts off the flow of electricity when there's an overcurrent or other issue, preventing damage and ensuring safe operation.",
+      "reasoning": null,
+      "i": 1,
+      "start": 0.00037229200825095177,
+      "end": 2.348909583874047
+     },
+     {
+      "status": 200,
+      "secs": 1.6041362918913364,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 9.5 s each, then this one (about 9.5 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 9518
+       },
+       {
+        "detail": "would wait about 22.2 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "charged": 114,
+        "inflight": 2,
+        "latency_ms": 1551,
+        "load_s": 0.1684,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 0.0024,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 72,
+       "prompt_tokens": 42,
+       "total_tokens": 114
+      },
+      "finish": "stop",
+      "content": "A hash table is an efficient data structure that allows for fast access and insertion of elements using keys. It uses a hash function to map keys to indices in an array where the values can be stored efficiently. This makes it particularly useful when dealing with large datasets or frequent lookups, as it provides constant-time average performance regardless of the size of the dataset.",
+      "reasoning": null,
+      "i": 2,
+      "start": 0.001793833915144205,
+      "end": 1.6060390840284526
+     },
+     {
+      "status": 200,
+      "secs": 3.122389290947467,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 9.5 s each, then this one (about 9.5 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 9518
+       },
+       {
+        "detail": "would wait about 22.2 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "charged": 80,
+        "inflight": 3,
+        "latency_ms": 3070,
+        "load_s": 0.1742,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 2.1191,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 38,
+       "prompt_tokens": 42,
+       "total_tokens": 80
+      },
+      "finish": "stop",
+      "content": "TCP slow start is the initial phase where congestion avoidance is not applied, leading to exponential increase in packet loss and delay as more packets are sent until it stabilizes at a certain rate.",
+      "reasoning": null,
+      "i": 3,
+      "start": 0.0010431250557303429,
+      "end": 3.123494999948889
+     },
+     {
+      "status": 429,
+      "secs": 0.047222333028912544,
+      "retry_after": "1",
+      "code": "rate_limit_exceeded",
+      "message": "every model that could take this request is busy or out of capacity",
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 9.5 s each, then this one (about 9.5 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 9518
+       },
+       {
+        "detail": "would wait about 22.2 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen2.5:1.5b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 939
+       }
+      ],
+      "i": 4,
+      "start": 0.0006350420881062746,
+      "end": 0.047937416937202215
+     },
+     {
+      "status": 200,
+      "secs": 5.962733582826331,
+      "retry_after": null,
+      "served": "qwen3:32b",
+      "fallback": false,
+      "attempts": [
+       {
+        "charged": 69,
+        "inflight": 0,
+        "latency_ms": 5921,
+        "load_s": 0.1717,
+        "model": "qwen3:32b",
+        "outcome": "ok",
+        "queue_s": 0.0056,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 41,
+       "prompt_tokens": 28,
+       "total_tokens": 69
+      },
+      "finish": "stop",
+      "content": "Garbage collection is an automatic process in many programming languages that identifies and removes memory that is no longer in use by a program. This helps prevent memory leaks and reduces the need for manual memory management.",
+      "reasoning": null,
+      "i": 5,
+      "start": 0.00148304202593863,
+      "end": 5.964370708912611
+     },
+     {
+      "status": 200,
+      "secs": 14.13831500010565,
+      "retry_after": null,
+      "served": "qwen3:32b",
+      "fallback": false,
+      "attempts": [
+       {
+        "charged": 88,
+        "inflight": 1,
+        "latency_ms": 14091,
+        "load_s": 0.1724,
+        "model": "qwen3:32b",
+        "outcome": "ok",
+        "queue_s": 5.7499,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 60,
+       "prompt_tokens": 28,
+       "total_tokens": 88
+      },
+      "finish": "stop",
+      "content": "A mutex, short for \"mutual exclusion,\" is a programming construct that ensures only one thread at a time can access a shared resource, preventing conflicts. It works by locking the resource when a thread is using it and unlocking it when the thread is done, allowing others to access it safely.",
+      "reasoning": null,
+      "i": 6,
+      "start": 0.0022337499540299177,
+      "end": 14.140709874918684
+     },
+     {
+      "status": 200,
+      "secs": 3.8247001247946173,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 9.5 s each, then this one (about 9.5 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 9518
+       },
+       {
+        "detail": "would wait about 22.2 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "charged": 74,
+        "inflight": 0,
+        "latency_ms": 3770,
+        "load_s": 0.1803,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 2.8935,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 33,
+       "prompt_tokens": 41,
+       "total_tokens": 74
+      },
+      "finish": "stop",
+      "content": "DNS caching is like having a local copy of the internet's phone book so you don't have to constantly look up websites every time you want to visit them.",
+      "reasoning": null,
+      "i": 7,
+      "start": 0.0008395418990403414,
+      "end": 3.825995333958417
+     }
+    ],
+    "summary": {
+     "n": 8,
+     "answered": 6,
+     "answered_in_deadline": 6,
+     "goodput": 0.75,
+     "statuses": {
+      "429": 2,
+      "200": 6
+     },
+     "served": {
+      "qwen2.5:1.5b": 4,
+      "qwen3:32b": 2
+     },
+     "p50_s": 3.473544707871042,
+     "p95_s": 12.09441964578582,
+     "max_s": 14.13831500010565
+    },
+    "loaded_before": [
+     {
+      "name": "qwen2.5:1.5b",
+      "size_vram": 1111259872,
+      "context_length": 4096
+     },
+     {
+      "name": "qwen3:32b",
+      "size_vram": 20527437577,
+      "context_length": 4096
+     }
+    ],
+    "loaded_after": [
+     {
+      "name": "qwen3:32b",
+      "size_vram": 20527437577,
+      "context_length": 4096
+     },
+     {
+      "name": "qwen2.5:1.5b",
+      "size_vram": 1111259872,
+      "context_length": 4096
+     }
+    ],
+    "drain_s": 0.002250832971185446
+   },
+   {
+    "rep": 1,
+    "rows": [
+     {
+      "status": 200,
+      "secs": 6.362576375016943,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 8.6 s each, then this one (about 8.6 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 8643
+       },
+       {
+        "detail": "would wait about 20.4 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "charged": 113,
+        "inflight": 1,
+        "latency_ms": 6326,
+        "load_s": 0.1747,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 4.4619,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 71,
+       "prompt_tokens": 42,
+       "total_tokens": 113
+      },
+      "finish": "stop",
+      "content": "A Bloom Filter is a probabilistic data structure that can efficiently test whether an element is a member of a set. It uses hash functions to map elements into a bit array and quickly determine if an item might be in the set without actually checking each entry, thus saving time and resources. However, it may incorrectly report false positives but never false negatives.",
+      "reasoning": null,
+      "i": 0,
+      "start": 0.0011999588459730148,
+      "end": 6.363852958893403
+     },
+     {
+      "status": 200,
+      "secs": 3.430081541882828,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 8.6 s each, then this one (about 8.6 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 8643
+       },
+       {
+        "detail": "would wait about 20.4 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "charged": 101,
+        "inflight": 3,
+        "latency_ms": 3388,
+        "load_s": 0.1653,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 1.8622,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 60,
+       "prompt_tokens": 41,
+       "total_tokens": 101
+      },
+      "finish": "stop",
+      "content": "Consistent hashing is a technique used in distributed systems that allows the mapping of nodes across multiple servers while maintaining proximity and minimizing network traffic. It ensures that data remains accessible even as nodes join or leave the system by keeping track of node positions on a continuous ring, ensuring all requests are evenly distributed.",
+      "reasoning": null,
+      "i": 1,
+      "start": 0.00024195900186896324,
+      "end": 3.4304482920560986
+     },
+     {
+      "status": 200,
+      "secs": 15.81303866696544,
+      "retry_after": null,
+      "served": "qwen3:32b",
+      "fallback": false,
+      "attempts": [
+       {
+        "charged": 73,
+        "inflight": 1,
+        "latency_ms": 15775,
+        "load_s": 0.1879,
+        "model": "qwen3:32b",
+        "outcome": "ok",
+        "queue_s": 9.1459,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 43,
+       "prompt_tokens": 30,
+       "total_tokens": 73
+      },
+      "finish": "stop",
+      "content": "A load balancer is a device or software that distributes incoming network traffic across multiple servers to ensure no single server becomes overwhelmed. This improves the reliability, performance, and scalability of applications by efficiently managing workloads.",
+      "reasoning": null,
+      "i": 2,
+      "start": 0.0004047499969601631,
+      "end": 15.813892334001139
+     },
+     {
+      "status": 429,
+      "secs": 0.033324334071949124,
+      "retry_after": "1",
+      "code": "rate_limit_exceeded",
+      "message": "every model that could take this request is busy or out of capacity",
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 8.6 s each, then this one (about 8.6 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 8643
+       },
+       {
+        "detail": "would wait about 20.4 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen2.5:1.5b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 883
+       }
+      ],
+      "i": 3,
+      "start": 0.0018516669515520334,
+      "end": 0.035219583893194795
+     },
+     {
+      "status": 200,
+      "secs": 4.70086795790121,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 8.6 s each, then this one (about 8.6 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 8643
+       },
+       {
+        "detail": "would wait about 20.4 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "charged": 92,
+        "inflight": 0,
+        "latency_ms": 4649,
+        "load_s": 0.1838,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 3.2154,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 51,
+       "prompt_tokens": 41,
+       "total_tokens": 92
+      },
+      "finish": "stop",
+      "content": "Backpressure is when the flow of data into a system slows down due to congestion or inefficiency in downstream processing, causing delays and potentially leading to overflow issues. It's important for engineers to manage this effectively to prevent performance degradation and ensure smooth operation.",
+      "reasoning": null,
+      "i": 4,
+      "start": 0.0009502088651061058,
+      "end": 4.701917291851714
+     },
+     {
+      "status": 200,
+      "secs": 9.355752875097096,
+      "retry_after": null,
+      "served": "qwen3:32b",
+      "fallback": false,
+      "attempts": [
+       {
+        "charged": 97,
+        "inflight": 0,
+        "latency_ms": 9332,
+        "load_s": 0.1867,
+        "model": "qwen3:32b",
+        "outcome": "ok",
+        "queue_s": 0.0043,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 67,
+       "prompt_tokens": 30,
+       "total_tokens": 97
+      },
+      "finish": "stop",
+      "content": "A write-ahead log is a record of all changes that are about to be made to a database, ensuring that data can be recovered in case of a failure. Before any change is applied to the actual data, it's first written to the log, so if something goes wrong, the system can replay the log to restore consistency.",
+      "reasoning": null,
+      "i": 5,
+      "start": 0.0011545000597834587,
+      "end": 9.357004499994218
+     },
+     {
+      "status": 429,
+      "secs": 0.033524957951158285,
+      "retry_after": "1",
+      "code": "rate_limit_exceeded",
+      "message": "every model that could take this request is busy or out of capacity",
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 8.6 s each, then this one (about 8.6 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 8643
+       },
+       {
+        "detail": "would wait about 20.4 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen2.5:1.5b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 883
+       }
+      ],
+      "i": 6,
+      "start": 0.000720958923920989,
+      "end": 0.03450683387927711
+     },
+     {
+      "status": 200,
+      "secs": 2.069724916946143,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 8.6 s each, then this one (about 8.6 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 8643
+       },
+       {
+        "detail": "would wait about 20.4 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "charged": 115,
+        "inflight": 2,
+        "latency_ms": 2034,
+        "load_s": 0.1725,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 0.0065,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 73,
+       "prompt_tokens": 42,
+       "total_tokens": 115
+      },
+      "finish": "stop",
+      "content": "A race condition occurs when the outcome of an operation depends on the order in which multiple concurrent processes execute code, leading to unpredictable results due to timing issues. It's like if you and your friends were playing a game where each person takes turns drawing cards from a deck without knowing what others have drawn; the winner could change based on who draws first or last.",
+      "reasoning": null,
+      "i": 7,
+      "start": 0.0023075419012457132,
+      "end": 2.0721005420200527
+     }
+    ],
+    "summary": {
+     "n": 8,
+     "answered": 6,
+     "answered_in_deadline": 6,
+     "goodput": 0.75,
+     "statuses": {
+      "200": 6,
+      "429": 2
+     },
+     "served": {
+      "qwen2.5:1.5b": 4,
+      "qwen3:32b": 2
+     },
+     "p50_s": 5.531722166459076,
+     "p95_s": 14.198717218998354,
+     "max_s": 15.81303866696544
+    },
+    "loaded_before": [
+     {
+      "name": "qwen2.5:1.5b",
+      "size_vram": 1111259872,
+      "context_length": 4096
+     },
+     {
+      "name": "qwen3:32b",
+      "size_vram": 20527437577,
+      "context_length": 4096
+     }
+    ],
+    "loaded_after": [
+     {
+      "name": "qwen3:32b",
+      "size_vram": 20527437577,
+      "context_length": 4096
+     },
+     {
+      "name": "qwen2.5:1.5b",
+      "size_vram": 1111259872,
+      "context_length": 4096
+     }
+    ],
+    "drain_s": 0.002946707885712385
+   },
+   {
+    "rep": 2,
+    "rows": [
+     {
+      "status": 200,
+      "secs": 3.880576458061114,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 8.3 s each, then this one (about 8.3 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 8282
+       },
+       {
+        "detail": "would wait about 19.7 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "charged": 96,
+        "inflight": 1,
+        "latency_ms": 3831,
+        "load_s": 0.2194,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 2.2807,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 55,
+       "prompt_tokens": 41,
+       "total_tokens": 96
+      },
+      "finish": "stop",
+      "content": "Eventual consistency is a property of distributed systems where updates become consistent over time as more nodes join the system or leave it, even if they don't happen simultaneously. It's different from strong consistency and provides higher availability but may introduce some latency and inconsistency in read operations.",
+      "reasoning": null,
+      "i": 0,
+      "start": 0.00017370795831084251,
+      "end": 3.881090125069022
+     },
+     {
+      "status": 429,
+      "secs": 0.03491895808838308,
+      "retry_after": "2",
+      "code": "rate_limit_exceeded",
+      "message": "every model that could take this request is busy or out of capacity",
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 8.3 s each, then this one (about 8.3 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 8282
+       },
+       {
+        "detail": "would wait about 19.7 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen2.5:1.5b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 1259
+       }
+      ],
+      "i": 1,
+      "start": 0.00029945792630314827,
+      "end": 0.03554349998012185
+     },
+     {
+      "status": 200,
+      "secs": 5.6354135000146925,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 8.3 s each, then this one (about 8.3 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 8282
+       },
+       {
+        "detail": "would wait about 19.7 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "charged": 94,
+        "inflight": 2,
+        "latency_ms": 5586,
+        "load_s": 0.2235,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 3.5999,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 52,
+       "prompt_tokens": 42,
+       "total_tokens": 94
+      },
+      "finish": "stop",
+      "content": "A message queue is like a mailbox for messages that allows multiple processes or applications to send and receive messages without directly interacting with each other. It's useful in scenarios where you need to decouple components, handle asynchronous communication, or distribute tasks across different systems.",
+      "reasoning": null,
+      "i": 2,
+      "start": 0.0003582080826163292,
+      "end": 5.636153083061799
+     },
+     {
+      "status": 200,
+      "secs": 1.2620840000454336,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 8.3 s each, then this one (about 8.3 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 8282
+       },
+       {
+        "detail": "would wait about 19.7 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "charged": 85,
+        "inflight": 3,
+        "latency_ms": 1213,
+        "load_s": 0.2203,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 0.0067,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 44,
+       "prompt_tokens": 41,
+       "total_tokens": 85
+      },
+      "finish": "stop",
+      "content": "Rate limiting is a technique used in software systems to prevent abuse or excessive usage of resources by restricting the number of requests that can be processed within a certain time frame. It helps maintain system performance and fairness among users.",
+      "reasoning": null,
+      "i": 3,
+      "start": 0.0009762500412762165,
+      "end": 1.2631288750562817
+     },
+     {
+      "status": 200,
+      "secs": 2.5501353330910206,
+      "retry_after": null,
+      "served": "qwen2.5:1.5b",
+      "fallback": true,
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 8.3 s each, then this one (about 8.3 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 8282
+       },
+       {
+        "detail": "would wait about 19.7 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "charged": 106,
+        "inflight": 0,
+        "latency_ms": 2511,
+        "load_s": 0.2163,
+        "model": "qwen2.5:1.5b",
+        "outcome": "ok",
+        "queue_s": 0.9884,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 65,
+       "prompt_tokens": 41,
+       "total_tokens": 106
+      },
+      "finish": "stop",
+      "content": "A semaphore is a synchronization primitive used in concurrent programming to control access to shared resources. It allows processes to wait for the availability of a resource or signal that it's available. Semaphores are typically implemented as integers and can be incremented or decremented by processes, allowing them to coordinate their actions on shared data structures.",
+      "reasoning": null,
+      "i": 4,
+      "start": 0.001678040949627757,
+      "end": 2.5519330000970513
+     },
+     {
+      "status": 200,
+      "secs": 9.817669125040993,
+      "retry_after": null,
+      "served": "qwen3:32b",
+      "fallback": false,
+      "attempts": [
+       {
+        "charged": 84,
+        "inflight": 0,
+        "latency_ms": 9783,
+        "load_s": 0.2225,
+        "model": "qwen3:32b",
+        "outcome": "ok",
+        "queue_s": 0.0067,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 56,
+       "prompt_tokens": 28,
+       "total_tokens": 84
+      },
+      "finish": "stop",
+      "content": "A trie is a tree-like data structure used to store a dynamic set of strings, where each node represents a character and paths from the root to nodes represent complete words or prefixes. It's especially useful for efficient prefix-based searches, like in auto-complete or spell-check features.",
+      "reasoning": null,
+      "i": 5,
+      "start": 0.0006184161175042391,
+      "end": 9.818410000065342
+     },
+     {
+      "status": 429,
+      "secs": 0.03561404091306031,
+      "retry_after": "2",
+      "code": "rate_limit_exceeded",
+      "message": "every model that could take this request is busy or out of capacity",
+      "attempts": [
+       {
+        "detail": "2 calls in flight at about 8.3 s each, then this one (about 8.3 s), would not finish within 20.0 s",
+        "inflight": 2,
+        "latency_ms": 0,
+        "model": "qwen3:32b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 8282
+       },
+       {
+        "detail": "would wait about 19.7 s for qwen3:32b to unload",
+        "latency_ms": 0,
+        "model": "qwen3:8b",
+        "outcome": "busy",
+        "resident": false,
+        "retry_after_ms": 1527
+       },
+       {
+        "detail": "4 calls in flight, the cap is 4",
+        "inflight": 4,
+        "latency_ms": 0,
+        "model": "qwen2.5:1.5b",
+        "outcome": "busy",
+        "resident": true,
+        "retry_after_ms": 1259
+       }
+      ],
+      "i": 6,
+      "start": 0.0017389159183949232,
+      "end": 0.037700416054576635
+     },
+     {
+      "status": 200,
+      "secs": 16.889766792068258,
+      "retry_after": null,
+      "served": "qwen3:32b",
+      "fallback": false,
+      "attempts": [
+       {
+        "charged": 79,
+        "inflight": 1,
+        "latency_ms": 16856,
+        "load_s": 0.2408,
+        "model": "qwen3:32b",
+        "outcome": "ok",
+        "queue_s": 9.5438,
+        "resident": true
+       }
+      ],
+      "usage": {
+       "completion_tokens": 51,
+       "prompt_tokens": 28,
+       "total_tokens": 79
+      },
+      "finish": "stop",
+      "content": "A deadlock occurs when two or more processes are each waiting for the other to release a resource, causing all of them to be stuck and unable to proceed. It typically happens when resources are locked in a way that creates a circular dependency between the processes.",
+      "reasoning": null,
+      "i": 7,
+      "start": 0.0012197911273688078,
+      "end": 16.89112079096958
+     }
+    ],
+    "summary": {
+     "n": 8,
+     "answered": 6,
+     "answered_in_deadline": 6,
+     "goodput": 0.75,
+     "statuses": {
+      "200": 6,
+      "429": 2
+     },
+     "served": {
+      "qwen2.5:1.5b": 4,
+      "qwen3:32b": 2
+     },
+     "p50_s": 4.757994979037903,
+     "p95_s": 15.121742375311442,
+     "max_s": 16.889766792068258
+    },
+    "loaded_before": [
+     {
+      "name": "qwen3:32b",
+      "size_vram": 20527437577,
+      "context_length": 4096
+     },
+     {
+      "name": "qwen2.5:1.5b",
+      "size_vram": 1111259872,
+      "context_length": 4096
+     }
+    ],
+    "loaded_after": [
+     {
+      "name": "qwen3:32b",
+      "size_vram": 20527437577,
+      "context_length": 4096
+     },
+     {
+      "name": "qwen2.5:1.5b",
+      "size_vram": 1111259872,
+      "context_length": 4096
+     }
+    ],
+    "drain_s": 0.0012654999736696482
+   }
+  ]
+ }
+}

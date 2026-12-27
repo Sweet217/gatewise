@@ -1,0 +1,18 @@
+== overflow_control 23:28:36
+60 1964 True False
+60 1967 True False
+60 1962 False True
+60 1977 True False
+120 4049 False True
+120 4048 False True
+120 4051 False True
+120 4052 False True
+160 5415 False True
+160 5422 False True
+160 5419 False True
+160 5412 False True
+refusal {'state': 'cold', 'status': 400, 'secs': 1.2268101249355823, 'loaded_after': ['qwen3:8b', 'qwen2.5:1.5b'], 'error': '{"error":{"code":400,"message":"request (5423 tokens) exceeds the available context size (4096 tokens), try increasing it","type":"exceed_context_size_error","n'}
+refusal {'state': 'warm', 'status': 400, 'secs': 0.1437108339741826, 'loaded_after': ['qwen3:8b', 'qwen2.5:1.5b'], 'error': '{"error":{"code":400,"message":"request (5423 tokens) exceeds the available context size (4096 tokens), try increasing it","type":"exceed_context_size_error","n'}
+refusal {'state': 'cold', 'status': 400, 'secs': 1.4990076660178602, 'loaded_after': ['qwen3:8b', 'qwen2.5:1.5b'], 'error': '{"error":{"code":400,"message":"request (5423 tokens) exceeds the available context size (4096 tokens), try increasing it","type":"exceed_context_size_error","n'}
+refusal {'state': 'warm', 'status': 400, 'secs': 0.13697137497365475, 'loaded_after': ['qwen3:8b', 'qwen2.5:1.5b'], 'error': '{"error":{"code":400,"message":"request (5423 tokens) exceeds the available context size (4096 tokens), try increasing it","type":"exceed_context_size_error","n'}
+wrote <repo>/notes/results/article-bench/overflow_control.json
