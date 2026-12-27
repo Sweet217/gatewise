@@ -1,0 +1,89 @@
+{
+ "note": "Live checks of the rebuilt gateway on qwen3:8b and qwen2.5:1.5b, in-process app with key prefix gatewise-livecheck, about 21:05 to 21:12 on 2026-12-26 (script: probes/livecheck_small_models.py)",
+ "checks": [
+  {
+   "name": "1 plain call to qwen3:8b with think false",
+   "expected": "200, served_model qwen3:8b, usage counted, think false sent, no reasoning_content",
+   "observed": "200 in 1.6 s, served_model qwen3:8b, content 'ready', usage prompt 23 + completion 2 = total 25, Ollama got think false. qwen3:8b had been unloaded (resident false), so this call included a 1.43 s cold load.",
+   "pass": true
+  },
+  {
+   "name": "2 think true, qwen3:8b forced to fall back by a tiny bucket",
+   "expected": "qwen2.5:1.5b serves with 200, think dropped with a note, no breaker failure on qwen2.5",
+   "observed": "200, attempts [qwen3:8b rate_limited retry_after_ms -1, qwen2.5:1.5b ok think_dropped true]. The one Ollama call went to qwen2.5 with think unset, because /api/show capabilities were read before the call. The breaker's failure() was never called (wrapped and counted: 0). Breaker keys are absent and the call log has think_sent null. Answer 'Paris.'",
+   "pass": true
+  },
+  {
+   "name": "2b (extra) think reaches a model whose capabilities are unknown (/api/show hidden)",
+   "expected": "Ollama 400 'does not support thinking' turns into no_think and one retry without think inside the same attempt, then 200, no breaker failure",
+   "observed": "Ollama calls: [qwen2.5:1.5b think true, 400 no_think in 0.043 s], then [qwen2.5:1.5b think unset, ok]. One ok attempt with think_dropped true, 200, breaker failure() called 0 times.",
+   "pass": true
+  },
+  {
+   "name": "3 reasoning_content for qwen3:8b with think true",
+   "expected": "200 from qwen3:8b, message.reasoning_content non-empty, answer correct",
+   "observed": "200 in 5.5 s, served qwen3:8b, reasoning_content 565 chars, content '42', completion_tokens 224 (includes the thinking), finish_reason stop",
+   "pass": true
+  },
+  {
+   "name": "4a about 30,000 characters, num_ctx 4096 for every model",
+   "expected": "Refused as context_overflow and Ollama never called. The task text said 413, but README and status.py rule 7 say 400 context_length_exceeded, as OpenAI does",
+   "observed": "30,148 chars. Status 400 (not 413), code context_length_exceeded, call log outcome context_overflow. Both attempts too_long with an estimated 10,100 prompt tokens vs num_ctx 4096. 0 Ollama calls, answered in 5 ms. The OpenAI-style message names 4096 and 10,164 tokens needed. The status code differs from the task text but matches the documented contract.",
+   "pass": true
+  },
+  {
+   "name": "4b same prompt, num_ctx 16384 for qwen2.5:1.5b only",
+   "expected": "200 served by qwen2.5:1.5b, qwen3:8b attempt too_long, one Ollama call with num_ctx 16384",
+   "observed": "200 in 4.4 s, attempts [qwen3:8b too_long (estimated 10,100), qwen2.5:1.5b ok]. One Ollama call, qwen2.5 with num_ctx 16384, real prompt_tokens 6,298 (4.8 chars per token, so the 3.0 guard overestimated by 60 percent as designed). The answer 'PINEAPPLE' is correct, so the system message was not truncated. Afterwards qwen2.5 was reloaded at num_ctx 4096 with one warm call; /api/ps now shows both models at 4096.",
+   "pass": true
+  },
+  {
+   "name": "5 response_format json_object and json_schema (qwen3:8b, think false)",
+   "expected": "Both 200 with content that json.loads parses; the schema answer has city/country strings and population integer",
+   "observed": "json_object: 200, {'name': 'Whiskers', 'age': 3}. json_schema: 200, {'city': 'Paris', 'country': 'France', 'population': 2148240000000000}. The population value is wrong but schema-valid; that is model quality, not the gateway. Both Ollama calls carried format.",
+   "pass": true
+  },
+  {
+   "name": "6 busy fallback, max inflight 1 for qwen3:8b, two concurrent calls",
+   "expected": "One served by qwen3:8b, the other by qwen2.5:1.5b with a qwen3:8b busy attempt; no lease left; inflight gauge 0",
+   "observed": "A (long) was served by qwen3:8b in 5.4 s. B was served by qwen2.5:1.5b in 0.21 s with attempts [qwen3:8b busy '1 calls in flight, the cap is 1', qwen2.5 ok]. The lease set held 1 while A ran and ZCARD was 0 after, for both models (keys gone). gatewise_inflight is 0 for both models.",
+   "pass": true
+  },
+  {
+   "name": "7a X-Deadline-Ms 300 on a 2000-token generation (timing averages known)",
+   "expected": "504 fast, no breaker failure",
+   "observed": "504 deadline_exceeded in 0.31 s, x-should-retry false. Attempts: [qwen3:8b too_slow 'about 1.9 s, more than the 0.3 s left', qwen2.5:1.5b deadline (called with 0.298 s, cut)]. breaker failure() called 0 times; breaker keys absent before and after.",
+   "pass": true
+  },
+  {
+   "name": "7b same, timing averages cleared so the real qwen3:8b call is cut",
+   "expected": "504 deadline_exceeded after about 0.3 s, qwen3:8b attempt deadline, no breaker failure",
+   "observed": "504 deadline_exceeded in 0.32 s. One Ollama call (qwen3:8b, timeout 0.3 s, cut at 0.302 s), attempt outcome deadline, breaker failure() called 0 times. A short follow-up call to qwen3:8b answered in 0.26 s with queue_s 0.002, so Ollama stopped the abandoned generation.",
+   "pass": true
+  },
+  {
+   "name": "8 refusals and text-part list content",
+   "expected": "Negative max_tokens, an image part, stream true and tools each refused with 400 and no Ollama call; list content with text parts answered",
+   "observed": "negative max_tokens: 400 invalid_value, param max_tokens. Image part: 400 unsupported 'messages[0].content[1]: only text parts are supported'. Stream: 400 unsupported. Tools: 400 unsupported. 0 Ollama calls for the four refusals. Two text parts: 200 from qwen2.5:1.5b, 'Hello!'",
+   "pass": true
+  },
+  {
+   "name": "9 /v1/models and /metrics",
+   "expected": "/v1/models lists the local models; /metrics has gatewise_inflight and the new outcomes",
+   "observed": "/v1/models ids [qwen3:8b, qwen2.5:1.5b, qwen3:32b] (chain first, then the other tag; listed only, never called). /metrics has gatewise_inflight{model=\"qwen3:8b\"} 0 and the series busy, cold, too_slow, too_long, unsupported, bad_request, not_found, context_overflow, client_gone, cold_loads and warmups. Counts match the run: attempts busy 1, too_long 2+1, rate_limited 2, deadline 1, too_slow 1; requests context_overflow 1, invalid_request 4, deadline 2; fallbacks 8b to 2.5 busy 1 and too_long 2; breaker opened 0 for both models.",
+   "pass": true
+  },
+  {
+   "name": "extra: call log and isolation",
+   "expected": "One line per chat request, no qwen3:32b, no keys outside gatewise-livecheck",
+   "observed": "18 lines for 18 requests: ok 7, fallback 4, invalid_request 4, deadline 2, context_overflow 1. qwen3:32b appears 0 times. Every app Redis command went through a guard that refuses keys outside 'gatewise-livecheck:'; it never fired. 5 livecheck keys deleted at the end, 0 left.",
+   "pass": true
+  }
+ ],
+ "bugs_found": [
+  "Minor reporting issue (all checks passed): think_dropped is set to true when the client sent think false and the model cannot think. In router._charged_call the test is `params.think is not None and catalog.can_think(model) is False`, so think=false sent to qwen2.5:1.5b is also marked as dropped. Seen live in checks 4b, 6 and 7a: requests with think false fell back to qwen2.5, the attempts show think_dropped true and the call log shows think_sent null, though the client got exactly what it asked for (no thinking). A paper analysis that counts think_dropped would overcount. Possible fix: mark dropped only when params.think is True, or still strip think=false but leave the flag unset.",
+  "Task setup note, not a code bug: setting key_prefix alone does not isolate a second gateway. shared_prefix defaults to 'gatewise', so leases, timing averages and warm-up flags would have gone into the running gateway's gatewise:* keys. The script sets both key_prefix and shared_prefix to 'gatewise-livecheck', and a Redis key guard proved nothing outside that prefix was touched.",
+  "Spec mismatch, not a bug: check 4 asked for 413 context_overflow. The gateway returns 400 context_length_exceeded, with request outcome context_overflow. That is what README.md and status.py rule 7 document, and it is OpenAI's status for this case."
+ ],
+ "script_path": "<scratch>/live/livecheck.py"
+}

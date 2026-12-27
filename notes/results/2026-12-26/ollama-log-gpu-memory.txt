@@ -1,0 +1,5 @@
+# Excerpts from the Ollama 0.32.1 server log, 2026-12-26: the GPU memory Ollama plans with (original line numbers kept)
+# Same log as ollama-log-excerpts.txt. Line 16 is the 24.5 GiB that README finding 5 compares model sizes against.
+
+9:time=2026-12-26T15:51:40.100-06:00 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=Metal compute=0.0 name=MTL0 description="Apple M1 Max" libdirs=ollama driver=0.0 pci_id="" type=iGPU total="25.0 GiB" available="25.0 GiB"
+16:time=2026-12-26T15:52:37.522-06:00 level=INFO source=sched.go:630 msg="gpu memory" id=0 library=Metal available="24.5 GiB" free="25.0 GiB" minimum="512.0 MiB" overhead="0 B"

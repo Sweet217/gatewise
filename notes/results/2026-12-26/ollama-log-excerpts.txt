@@ -1,0 +1,46 @@
+# Excerpts from the Ollama 0.32.1 server log, 2026-12-26 (original line numbers kept)
+
+1:time=2026-12-26T15:51:39.757-06:00 level=INFO source=routes.go:1947 msg="server config" env="map[... OLLAMA_NUM_PARALLEL:1 ...] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false http_proxy: https_proxy: no_proxy:]"
+160:load_tensors: offloaded 37/37 layers to GPU
+171:llama_context: n_ctx         = 32768
+249:time=2026-12-26T15:52:42.107-06:00 level=INFO source=sched.go:557 msg="llama-server model predicted to exceed available memory, evicting" predicted="23.8 GiB" predicted_num_ctx=32768 num_batch=512 available="4.5 GiB" gpu_free="15.5 GiB" system_free="4.5 GiB" system_limited=true
+459:load_tensors: offloaded 58/65 layers to GPU
+471:llama_context: n_ctx         = 32768
+554:time=2026-12-26T15:53:44.748-06:00 level=INFO source=sched.go:557 msg="llama-server model predicted to exceed available memory, evicting" predicted="9.4 GiB" predicted_num_ctx=32768 num_batch=512 available="1.3 GiB" gpu_free="1.3 GiB" system_free="1.6 GiB" system_limited=false
+563:time=2026-12-26T15:54:48.579-06:00 level=WARN source=llama_server.go:1254 msg="client connection closed before llama-server finished loading, aborting load"
+714:load_tensors: offloaded 37/37 layers to GPU
+725:llama_context: n_ctx         = 32768
+963:load_tensors: offloaded 29/29 layers to GPU
+974:llama_context: n_ctx         = 32768
+1131:time=2026-12-26T15:55:17.160-06:00 level=INFO source=sched.go:557 msg="llama-server model predicted to exceed available memory, evicting" predicted="23.8 GiB" predicted_num_ctx=32768 num_batch=512 available="8.7 GiB" gpu_free="13.8 GiB" system_free="8.7 GiB" system_limited=true
+1133:time=2026-12-26T15:55:17.202-06:00 level=INFO source=sched.go:557 msg="llama-server model predicted to exceed available memory, evicting" predicted="23.8 GiB" predicted_num_ctx=32768 num_batch=512 available="9.1 GiB" gpu_free="15.8 GiB" system_free="9.1 GiB" system_limited=true
+1403:load_tensors: offloaded 58/65 layers to GPU
+1415:llama_context: n_ctx         = 32768
+1500:time=2026-12-26T15:57:18.363-06:00 level=INFO source=sched.go:557 msg="llama-server model predicted to exceed available memory, evicting" predicted="9.4 GiB" predicted_num_ctx=32768 num_batch=512 available="1.3 GiB" gpu_free="1.3 GiB" system_free="2.4 GiB" system_limited=false
+1649:load_tensors: offloaded 37/37 layers to GPU
+1660:llama_context: n_ctx         = 32768
+1921:load_tensors: offloaded 65/65 layers to GPU
+1932:llama_context: n_ctx         = 4096
+2046:time=2026-12-26T15:59:02.465-06:00 level=INFO source=sched.go:557 msg="llama-server model predicted to exceed available memory, evicting" predicted="5.4 GiB" predicted_num_ctx=4096 num_batch=512 available="2.5 GiB" gpu_free="5.0 GiB" system_free="2.5 GiB" system_limited=true
+2194:load_tensors: offloaded 37/37 layers to GPU
+2205:llama_context: n_ctx         = 4096
+2472:load_tensors: offloaded 29/29 layers to GPU
+2483:llama_context: n_ctx         = 4096
+2597:time=2026-12-26T15:59:32.950-06:00 level=INFO source=sched.go:557 msg="llama-server model predicted to exceed available memory, evicting" predicted="19.4 GiB" predicted_num_ctx=4096 num_batch=512 available="14.5 GiB" gpu_free="18.4 GiB" system_free="14.5 GiB" system_limited=true
+2599:time=2026-12-26T15:59:32.989-06:00 level=INFO source=sched.go:557 msg="llama-server model predicted to exceed available memory, evicting" predicted="19.4 GiB" predicted_num_ctx=4096 num_batch=512 available="15.0 GiB" gpu_free="19.4 GiB" system_free="15.0 GiB" system_limited=true
+2747:load_tensors: offloaded 65/65 layers to GPU
+2758:llama_context: n_ctx         = 4096
+3005:time=2026-12-26T16:00:33.662-06:00 level=INFO source=sched.go:557 msg="llama-server model predicted to exceed available memory, evicting" predicted="5.4 GiB" predicted_num_ctx=4096 num_batch=512 available="2.7 GiB" gpu_free="5.0 GiB" system_free="2.7 GiB" system_limited=true
+3257:load_tensors: offloaded 37/37 layers to GPU
+3268:llama_context: n_ctx         = 4096
+3584:load_tensors: offloaded 37/37 layers to GPU
+3595:llama_context: n_ctx         = 4096
+3879:time=2026-12-26T19:26:45.643-06:00 level=WARN source=llama_server.go:314 msg="truncating input prompt" limit=2050 prompt=8036 keep=4 new=2050
+4171:load_tensors: offloaded 29/29 layers to GPU
+4182:llama_context: n_ctx         = 4096
+4396:time=2026-12-26T19:35:57.718-06:00 level=WARN source=llama_server.go:314 msg="truncating input prompt" limit=2050 prompt=6019 keep=4 new=2050
+4428:time=2026-12-26T19:35:58.815-06:00 level=WARN source=llama_server.go:314 msg="truncating input prompt" limit=2050 prompt=6019 keep=4 new=2050
+4730:load_tensors: offloaded 29/29 layers to GPU
+4741:llama_context: n_ctx         = 4096
+4985:load_tensors: offloaded 29/29 layers to GPU
+4996:llama_context: n_ctx         = 4096

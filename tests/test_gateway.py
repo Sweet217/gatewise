@@ -11,12 +11,13 @@ CHAIN = ("big", "mid", "small")
 MSGS = [{"role": "user", "content": "x" * 40}]  # about 10 tokens; with max_tokens=20 a call costs 30
 
 
-def make(r, clock, fake, tmp_path, **cfg):
-    defaults = dict(chain=CHAIN, call_log_path=str(tmp_path / "calls.jsonl"), key_prefix="t",
+def make(r, clock, fake, tmp_path, *, log_bodies=False, spawn=None, **cfg):
+    defaults = dict(chain=CHAIN, call_log_path=str(tmp_path / "calls.jsonl"), key_prefix="t", shared_prefix="t",
                     client_bucket=Bucket(capacity=100, refill_per_s=100))
     defaults.update(cfg)
     m = Metrics()
-    app = create_app(Config(**defaults), r=r, upstream=fake, metrics=m, clock_ms=clock)
+    app = create_app(Config(**defaults), r=r, upstream=fake, metrics=m, clock_ms=clock, log_bodies=log_bodies,
+                     spawn=spawn or (lambda fn: fn()))
     return app.test_client(), m, tmp_path / "calls.jsonl"
 
 
@@ -130,8 +131,8 @@ def test_the_client_bucket_answers_429_and_never_reaches_a_model(r, clock, fake,
 def test_seed_think_max_tokens_and_context_size_reach_the_model(r, clock, fake, tmp_path):
     c, m, _ = make(r, clock, fake, tmp_path, num_ctx={"big": 2048})
     post(c, seed=7, think=False)
-    assert fake.calls[0] == {"model": "big", "max_tokens": 20, "seed": 7, "think": False, "timeout_s": 120.0,
-                             "num_ctx": 2048}
+    call = {k: v for k, v in fake.calls[0].items() if k not in ("params", "messages")}
+    assert call == {"model": "big", "max_tokens": 20, "seed": 7, "think": False, "timeout_s": 120.0, "num_ctx": 2048}
     fake.behaviour = {"big": "error"}
     post(c)
     assert fake.calls[-1]["model"] == "mid" and fake.calls[-1]["num_ctx"] == 4096  # the default
@@ -141,7 +142,7 @@ def test_seed_think_max_tokens_and_context_size_reach_the_model(r, clock, fake, 
     ({"messages": []}, "messages"),
     ({"messages": [{"role": "user", "content": "x"}], "stream": True}, "streaming"),
     ({"messages": [{"role": "user", "content": "x"}], "think": "yes"}, "think"),
-    ({"messages": [{"role": "user", "content": "x"}], "max_tokens": "many"}, "numbers"),
+    ({"messages": [{"role": "user", "content": "x"}], "max_tokens": "many"}, "max_tokens"),
 ])
 def test_bad_requests_are_400(r, clock, fake, tmp_path, body, needle):
     c, m, _ = make(r, clock, fake, tmp_path)
@@ -175,3 +176,50 @@ def test_expected_series_exist_at_zero_before_anything_happens(r, clock, fake, t
     assert 'gatewise_breaker_opened_total{model="small"} 0.0' in text
     assert 'gatewise_fallbacks_total{from_model="big",reason="timeout",to_model="mid"} 0.0' in text
     assert 'gatewise_requests_total{outcome="capacity",served_model="none"} 0.0' in text
+
+
+def test_the_new_outcomes_and_series_are_primed_at_zero(r, clock, fake, tmp_path):
+    from gateway.metrics import ATTEMPT_OUTCOMES, FALLBACK_REASONS, REDIS_OPS, REFUSED_OUTCOMES
+
+    c, m, _ = make(r, clock, fake, tmp_path)
+    for o in ATTEMPT_OUTCOMES:
+        assert m.registry.get_sample_value("gatewise_attempts_total", {"model": "small", "outcome": o}) == 0
+    for reason in FALLBACK_REASONS:
+        assert m.registry.get_sample_value("gatewise_fallbacks_total",
+                                           {"from_model": "mid", "to_model": "small", "reason": reason}) == 0
+    for o in REFUSED_OUTCOMES:
+        assert m.registry.get_sample_value("gatewise_requests_total", {"served_model": "none", "outcome": o}) == 0
+    for op in REDIS_OPS:
+        assert m.registry.get_sample_value("gatewise_redis_errors_total", {"op": op}) == 0
+    for name in ("gatewise_inflight", "gatewise_cold_loads_total", "gatewise_warmups_total"):
+        assert m.registry.get_sample_value(name, {"model": "big"}) == 0
+    assert m.registry.get_sample_value("gatewise_calllog_errors_total", {}) == 0
+    assert m.registry.get_sample_value("gatewise_upstream_seconds_count", {"model": "big", "outcome": "timeout"}) == 0
+    assert m.registry.get_sample_value("gatewise_request_seconds_count", {"served_model": "none"}) == 0
+    text = c.get("/metrics").get_data(as_text=True)
+    assert "_created" not in text  # nothing reads them, and each one doubles the stored series
+    assert 'le="600.0"' in text  # the top bucket covers three 120 s timeouts and more
+
+
+def test_a_failed_request_is_timed_under_none(r, clock, fake, tmp_path):
+    fake.behaviour = {k: "timeout" for k in CHAIN}
+    c, m, _ = make(r, clock, fake, tmp_path)
+    post(c)
+    assert metric(m, "gatewise_request_seconds_count", {"served_model": "none"}) == 1
+    assert metric(m, "gatewise_upstream_seconds_count", {"model": "big", "outcome": "timeout"}) == 1
+
+
+def test_the_dashboard_is_valid_and_shows_the_new_series():
+    from pathlib import Path
+
+    d = json.loads((Path(__file__).parent.parent / "ops/grafana/dashboards/gateway.json").read_text())
+    ids = [p["id"] for p in d["panels"]]
+    assert len(ids) == len(set(ids))
+    exprs = " ".join(t["expr"] for p in d["panels"] for t in p["targets"])
+    for series in ("gatewise_inflight", "gatewise_redis_errors_total", "gatewise_cold_loads_total",
+                   'gatewise_upstream_seconds_bucket{outcome="ok"}'):
+        assert series in exprs
+    bucket_panel = next(p for p in d["panels"] if p["title"].startswith("Tokens left"))
+    assert "min" not in bucket_panel["fieldConfig"]["defaults"]  # debt shows below zero
+    # Each process counts its own calls in flight, so the panel adds the processes up.
+    assert "sum by (model) (gatewise_inflight)" in exprs and "max by (model) (gatewise_inflight)" not in exprs

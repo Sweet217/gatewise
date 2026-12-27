@@ -1,0 +1,39 @@
+# Ollama behaviour probes, 2026-12-26 about 19:20 to 19:27 local time
+# Ollama 0.32.1 on a 32 GB Mac, OLLAMA_NUM_PARALLEL=1, OLLAMA_MAX_QUEUE=512, OLLAMA_KEEP_ALIVE=10m
+# Scripts: notes/probes/ollama_behaviour.py and notes/probes/ollama_queue_cancel_truncate.py
+# Output copied as printed. pe = prompt_eval_count, ec = eval_count, load_s = load_duration in seconds.
+
+## ollama_behaviour.py
+
+1 qwen2.5 think=true: 400 {'error': '"qwen2.5:1.5b" does not support thinking'}
+2 qwen3:8b think unset: 200 {'content': '5', 'thinking': 'Okay, the user is asking what 2 plus 3 is and wants the answer as a single numbe', 'keys': ['role', 'content', 'thinking'], 'pe': 22, 'ec': 192, 'done': 'stop', 'load_s': 3.7, 'err': None} 8.65
+3 qwen3:8b think=true: 200 {'content': '5', 'thinking': 'Okay, the user is asking "What is 2+3? Answer with one number." Let me make sure', 'keys': ['role', 'content', 'thinking'], 'pe': 22, 'ec': 156, 'done': 'stop', 'load_s': 0.12, 'err': None} 3.89
+4 format json: 200 {'content': '{"answer":5}', 'thinking': '', 'keys': ['role', 'content'], 'pe': 28, 'ec': 6, 'done': 'stop', 'load_s': 0.12, 'err': None} 0.36
+5 format schema: 200 {'content': '{ "answer": 5 }', 'thinking': '', 'keys': ['role', 'content'], 'pe': 28, 'ec': 9, 'done': 'stop', 'load_s': 0.12, 'err': None} 0.38
+6 missing model: 404 {'error': "model 'nope:1b' not found"} 0.0
+7 list content: 400 {'error': 'json: cannot unmarshal array into Go struct field ChatRequest.messages.content of type string'} 0.0
+8 overflow 4096: 200 {'content': 'The quick brown fox', 'thinking': '', 'keys': ['role', 'content'], 'pe': 4038, 'ec': 5, 'done': 'stop', 'load_s': 0.12, 'err': None} 9.81 chars 18000
+9 stop/top_p: 200 {'content': '', 'thinking': '', 'keys': ['role', 'content'], 'pe': 28, 'ec': 1, 'done': 'stop', 'load_s': 0.13, 'err': None} 0.37
+
+## ollama_queue_cancel_truncate.py
+
+A: client gave up at 2.01
+A: next short call took 0.31 s
+B: pe 2050 content The secret word is **lazy**. done stop
+C: 3 parallel [(0, 3.19), (1, 6.06), (2, 8.93)]
+
+Matching server log line for B (see ollama-log-excerpts.txt):
+level=WARN source=llama_server.go:314 msg="truncating input prompt" limit=2050 prompt=8036 keep=4 new=2050
+
+## What each line shows
+
+1. A model that cannot think rejects think=true with HTTP 400. A gateway that treats this as a model failure trips that model's breaker for a request problem.
+2, 3. qwen3 thinks when think is unset. The thinking comes back in message.thinking, apart from content, and eval_count includes it (192 tokens to answer "5").
+4, 5. format "json" and a JSON schema both work with think false.
+6. A missing model is HTTP 404.
+7. OpenAI-style list content is refused by Ollama's native API with HTTP 400.
+8. 18,000 English characters were about 4,038 tokens (about 4.5 characters per token) and fit in num_ctx 4096 with num_predict 20.
+9. options.stop and options.top_p are honoured (stop on "5" gave empty content).
+A. When the client gives up, Ollama stops that generation: the next call was not delayed.
+B. A prompt longer than num_ctx is cut silently to limit=2050 tokens, keeping only the first 4. The system message with the secret word was lost and the answer was wrong, with HTTP 200 and nothing in the response to say so.
+C. One request per model at a time: three parallel calls finished about 2.9 s apart, so queue wait adds up inside Ollama.

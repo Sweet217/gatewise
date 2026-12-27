@@ -140,8 +140,27 @@
           },
           "expr": "rate(gatewise_client_rejected_total[5m])",
           "legendFormat": "client limit"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "expr": "sum by (op) (rate(gatewise_redis_errors_total[5m]))",
+          "legendFormat": "redis error ({{op}})"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "expr": "rate(gatewise_calllog_errors_total[5m])",
+          "legendFormat": "call log write error"
         }
-      ]
+      ],
+      "description": "Requests that got no answer, by outcome: capacity (429), models_unavailable (503, every breaker open), deadline and timeout (504), upstream_error and model_unavailable (502), too_slow (504, no model can finish in the time the request has), context_overflow and bad_request and invalid_request (400), too_large (413, bigger than every bucket), body_too_large (413, body over GATEWISE_MAX_BODY_BYTES), model_not_found (404), gateway_unavailable (503, Redis down), client_gone (499), internal_error (500). Redis and call log errors are counted per operation even when the answer was served."
     },
     {
       "id": 4,
@@ -187,7 +206,8 @@
           "expr": "sum by (from_model, to_model, reason) (rate(gatewise_fallbacks_total[5m]))",
           "legendFormat": "{{from_model}} -> {{to_model}} ({{reason}})"
         }
-      ]
+      ],
+      "description": "Why calls moved down the chain: rate_limited (token bucket), busy (in-flight cap, or the calls ahead would not leave this one time), cold (not loaded and no time to load), too_slow (idle, but a call like this takes longer than the time left), too_long (prompt does not fit num_ctx), circuit_open, timeout, error, not_found, unsupported."
     },
     {
       "id": 5,
@@ -233,7 +253,8 @@
           "expr": "sum by (model, outcome) (rate(gatewise_attempts_total[5m]))",
           "legendFormat": "{{model}} {{outcome}}"
         }
-      ]
+      ],
+      "description": "Every attempt on every model. Refusals before a call (too_long, circuit_open, too_slow, cold, busy, rate_limited) cost the model nothing; ok, timeout, deadline, error and the Ollama 4xx outcomes (too_long, not_found, unsupported, bad_request) reached the model."
     },
     {
       "id": 6,
@@ -291,7 +312,7 @@
     {
       "id": 7,
       "type": "timeseries",
-      "title": "One model call p95",
+      "title": "One model call p95 (answered calls)",
       "datasource": {
         "type": "prometheus",
         "uid": "prom"
@@ -327,10 +348,11 @@
             "type": "prometheus",
             "uid": "prom"
           },
-          "expr": "histogram_quantile(0.95, sum by (le, model) (rate(gatewise_upstream_seconds_bucket[5m])))",
+          "expr": "histogram_quantile(0.95, sum by (le, model) (rate(gatewise_upstream_seconds_bucket{outcome=\"ok\"}[5m])))",
           "legendFormat": "{{model}}"
         }
-      ]
+      ],
+      "description": "Only calls that answered; timeouts are in the attempts panel, so they do not hide the success p95."
     },
     {
       "id": 8,
@@ -393,8 +415,24 @@
       "fieldConfig": {
         "defaults": {
           "unit": "short",
-          "min": 0,
-          "custom": {}
+          "custom": {
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "transparent",
+                "value": 0
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -418,7 +456,8 @@
           "expr": "gatewise_bucket_tokens",
           "legendFormat": "{{model}}"
         }
-      ]
+      ],
+      "description": "The level after the last bucket operation, corrected with the real token counts. Below 0 is debt: the estimate was too low, and later calls wait for it to be repaid."
     },
     {
       "id": 10,
@@ -448,8 +487,97 @@
             "type": "prometheus",
             "uid": "prom"
           },
-          "expr": "sum by (model) (increase(gatewise_breaker_opened_total[1h]))",
+          "expr": "round(sum by (model) (increase(gatewise_breaker_opened_total[1h])))",
           "legendFormat": "{{model}}"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Calls in flight per model",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "description": "Calls in flight, added up over every gateway process (each process counts its own, so the number cannot go stale). Ollama runs one call per model at a time, so every call past the first waits in its queue. A model at its cap, or whose queue would not leave this call time, is skipped as busy.",
+      "gridPos": {
+        "x": 0,
+        "y": 38,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "decimals": 0,
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "expr": "sum by (model) (gatewise_inflight)",
+          "legendFormat": "{{model}}"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "stat",
+      "title": "Cold loads and warm-ups (last hour)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "description": "Calls that waited for their model to load (load over 1 s), and background warm-ups started.",
+      "gridPos": {
+        "x": 12,
+        "y": 38,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "expr": "round(sum by (model) (increase(gatewise_cold_loads_total[1h])))",
+          "legendFormat": "{{model}} cold loads"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "expr": "round(sum by (model) (increase(gatewise_warmups_total[1h])))",
+          "legendFormat": "{{model}} warm-ups"
         }
       ]
     }

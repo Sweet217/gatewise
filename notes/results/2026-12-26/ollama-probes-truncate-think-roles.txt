@@ -1,0 +1,34 @@
+# Ollama behaviour probes, 2026-12-26 at 20:56 local time
+# Ollama 0.32.1 on a 32 GB Mac, OLLAMA_NUM_PARALLEL=1, OLLAMA_KEEP_ALIVE=10m. No other model was loaded.
+# Script: notes/probes/ollama_truncate_think_roles.py (qwen2.5:1.5b and qwen3:8b only, num_ctx 4096 on every call)
+# Output copied as printed. pe = prompt_eval_count, ec = eval_count, eval_s and total_s = eval_duration and
+# total_duration in seconds, thinking_chars = length of message.thinking. The time after the status is wall time.
+
+0 load qwen2.5:1.5b: 200 0.94 s {'done_reason': 'load', 'load_duration': None}
+0 load qwen3:8b: 200 3.46 s {'done_reason': 'load', 'load_duration': None}
+1 truncate false, run 1: 400 0.13 s {"error":{"code":400,"message":"request (9027 tokens) exceeds the available context size (4096 tokens), try increasing it","type":"exceed_context_size_error","n_prompt_tokens":9027,"n_ctx":4096}}
+1 truncate false, run 2: 400 0.12 s {"error":{"code":400,"message":"request (9027 tokens) exceeds the available context size (4096 tokens), try increasing it","type":"exceed_context_size_error","n_prompt_tokens":9027,"n_ctx":4096}}
+1 truncate false, run 3: 400 0.13 s {"error":{"code":400,"message":"request (9027 tokens) exceeds the available context size (4096 tokens), try increasing it","type":"exceed_context_size_error","n_prompt_tokens":9027,"n_ctx":4096}}
+2 think, format json: 200 3.09 s {'content': '{"answer": 5}', 'thinking_chars': 355, 'pe': 125, 'ec': 7, 'done': 'stop', 'eval_s': 0.14, 'total_s': 3.09, 'err': None}
+2 think, no format: 200 5.82 s {'content': '{"answer": 5}', 'thinking_chars': 932, 'pe': 25, 'ec': 242, 'done': 'stop', 'eval_s': 5.63, 'total_s': 5.82, 'err': None}
+3 system (resets the cache): 200 0.24 s {'content': '5.', 'thinking_chars': 0, 'pe': 31, 'ec': 3, 'done': 'stop', 'eval_s': 0.02, 'total_s': 0.24, 'err': None}
+3 developer: 200 0.24 s {'content': 'The answer to 2 + 3 is ', 'thinking_chars': 0, 'pe': 36, 'ec': 10, 'done': 'length', 'eval_s': 0.07, 'total_s': 0.24, 'err': None}
+3 system (resets the cache): 200 0.16 s {'content': '5.', 'thinking_chars': 0, 'pe': 31, 'ec': 3, 'done': 'stop', 'eval_s': 0.02, 'total_s': 0.16, 'err': None}
+3 no system message: 200 0.21 s {'content': 'The answer to 2 + 3 is ', 'thinking_chars': 0, 'pe': 36, 'ec': 10, 'done': 'length', 'eval_s': 0.07, 'total_s': 0.21, 'err': None}
+4 stop [""]: 200 0.16 s {'content': '', 'thinking_chars': 0, 'pe': 35, 'ec': 1, 'done': 'stop', 'eval_s': 0.0, 'total_s': 0.16, 'err': None}
+4 no stop: 200 0.18 s {'content': 'Hello there!', 'thinking_chars': 0, 'pe': 35, 'ec': 4, 'done': 'stop', 'eval_s': 0.03, 'total_s': 0.18, 'err': None}
+
+## What each line shows
+
+0. A load (a chat with no messages) answers done_reason "load" and has no load_duration field, so the gateway times
+   its warm-ups on the wall clock: qwen2.5:1.5b loaded in 0.94 s, qwen3:8b in 3.46 s.
+1. With truncate false, a prompt longer than num_ctx gets HTTP 400 exceed_context_size_error with the exact count
+   (n_prompt_tokens 9027, n_ctx 4096), in 0.12 to 0.13 s with the model already loaded. Nothing is cut.
+2. With format "json", qwen3:8b still thinks (355 characters of thinking), but eval_count is 7, the JSON answer
+   only, and prompt_eval_count rises from 25 to 125: the thinking tokens are counted as prompt. eval_duration
+   (0.14 s) misses the 3 s the call took. Without format, the thinking (932 characters) is in eval_count (242).
+3. A developer message is dropped: the prompt has 36 tokens and the answer is the same as with no system message
+   at all. A system message with the same text gives 31 tokens and a different answer ("5."). The small model does
+   not follow the rule itself; the point is that the developer text never reached it.
+4. An empty stop string ends the answer at the first token: content "", eval_count 1, done_reason "stop", HTTP 200.
+   Without it the same prompt answers "Hello there!".

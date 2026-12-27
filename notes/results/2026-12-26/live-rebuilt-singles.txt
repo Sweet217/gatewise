@@ -1,0 +1,21 @@
+# Live runs through the rebuilt gateway, 2026-12-26 21:14 local
+# Ollama 0.32.1 as a Homebrew service: OLLAMA_FLASH_ATTENTION=1, OLLAMA_KV_CACHE_TYPE=q8_0, KEEP_ALIVE 5m, NUM_PARALLEL 1
+# Gateway settings (launch config): GATEWISE_MODEL_BUCKETS qwen3:32b [1500, 5], GATEWISE_TIMEOUTS qwen3:32b 300, GATEWISE_DEFAULT_MAX_TOKENS 256; other settings default
+
+## single call qwen3:32b, 200 tokens, think false
+{"i": 0, "status": 200, "secs": 20.5, "served": "qwen3:32b", "attempts": ["qwen3:32b:ok"], "answer": "A token bucket is a traffic shaping algorithm used in computer networks to control data tr"}
+
+## single call qwen3:32b, 200 tokens, think false
+{"i": 0, "status": 200, "secs": 3.6, "served": "qwen3:32b", "attempts": ["qwen3:32b:ok"], "answer": "A token bucket is a traffic shaping algorithm used in computer networks to control data tr"}
+
+## single call qwen3:8b, 200 tokens, think false
+{"i": 0, "status": 200, "secs": 4.4, "served": "qwen3:8b", "attempts": ["qwen3:8b:ok"], "answer": "A token bucket is a networking mechanism that regulates data transmission by allowing a fi"}
+
+## single call qwen3:8b, 200 tokens, think false
+{"i": 0, "status": 200, "secs": 1.1, "served": "qwen3:8b", "attempts": ["qwen3:8b:ok"], "answer": "A token bucket is a networking mechanism that regulates data transmission by allowing a fi"}
+
+## single call qwen2.5:1.5b, 200 tokens, think false
+{"i": 0, "status": 200, "secs": 2.3, "served": "qwen2.5:1.5b", "attempts": ["qwen2.5:1.5b:ok"], "answer": "A token bucket is a data structure used in network protocols and congestion control to man"}
+
+## single call qwen2.5:1.5b, 200 tokens, think false
+{"i": 0, "status": 200, "secs": 0.4, "served": "qwen2.5:1.5b", "attempts": ["qwen2.5:1.5b:ok"], "answer": "A token bucket is a data structure used in network protocols and congestion control to man"}
