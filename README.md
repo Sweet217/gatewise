@@ -235,19 +235,20 @@ Measured with Ollama 0.32.1 on the same Mac.
 
 ## Benchmarks and write-up
 
+The write-up, "Design and Evaluation of gatewise", is on ResearchGate:
+https://www.researchgate.net/publication/420022748. The next project built on this gateway, Checked Reasons, is at
+https://github.com/Sweet217/checked-reasons.
+
 `bench/bench.py` runs the experiments of the write-up on local models only: the speed of each model, gateway
 overhead, bursts under a deadline with and without each routing rule, the full chain with and without
 `GATEWISE_EXCLUSIVE`, prompts longer than the context window, the overflow guard against real token counts, a failing
 model with the breaker on and off, client rate limits, and qwen3's default thinking. Each experiment writes its raw
-results to `notes/results/article-bench/`. With Ollama and the compose stack running, the results and the write-up
-are rebuilt with:
+results to `notes/results/article-bench/`. With Ollama and the compose stack running, the results are rebuilt with:
 
 ```bash
 uv run python bench/bench.py all               # every experiment above, one after the other
 uv run python bench/bench.py overflow_control  # not in "all": a control with a window that fits, refusals cold and warm
 uv run python bench/overflow_sizes.py          # characters and guard estimate of each overflow prompt
-python3 article/figures.py                     # needs matplotlib
-python3 article/build.py                       # needs the weasyprint command on the PATH
 ```
 
 Of the files the write-up reads, four in `notes/results/article-bench/` do not come from `bench.py`:
@@ -256,8 +257,8 @@ copied from the `logs/calls.jsonl` of the gateway on :8000, and `ollama-truncati
 warnings copied from Ollama's log. `dashboard-cold-bursts.jsonl` and `dashboard-cold-bursts-ollama.txt`, copied the
 same way, back the engineering log's account of the first dashboard bursts and some hand-typed numbers of Sections
 IV.H and VIII.C of the write-up (the 1.0 to 1.3 s loads and the average of about 15 s before them). The write-up
-also reads `notes/results/2026-12-26/calls-first-live-bursts.jsonl`. `article/` builds the write-up from these
-files, so every number in it can be traced to a raw file. The engineering log and the decision list are in `notes/`.
+also reads `notes/results/2026-12-26/calls-first-live-bursts.jsonl`, so every number in it can be traced to a raw
+file. The engineering log and the decision list are in `notes/`.
 
 What the bursts suggest for settings (one M1 Max, chain qwen3:8b then qwen2.5:1.5b, 10 s client timeout): size
 `GATEWISE_MAX_INFLIGHT` per model instead of one cap for all, and send the client's own timeout as `X-Deadline-Ms`.

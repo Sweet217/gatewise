@@ -492,3 +492,15 @@ Notes corrected in the same round:
   503, a prompt that is too long, a missing feature and a 404 fall back without a count, other request errors go
   back to the client, and a timeout counts only when nothing was queued ahead of it and the model was not known to be
   unloaded. D12 now says so; D5, D10 and D19 now give the body-size limit and the cold-load rule of this round.
+
+## 2026-12-27, later: dashboard figures split
+
+The five-panel dashboard figure was a collage, its stat panel (share of requests that fell back, 50%) carried no
+information the other panels did not, and its text printed at about 6 pt. It is now two figures, each one panel
+captured on its own: requests per second by the model that answered, and fallbacks per second by origin,
+destination and reason (`results/article-bench/dashboard-panels/panel-1-720x440.jpg` and `panel-4-720x440.jpg`,
+720 css px wide, auto-refresh off, same time range 01:11:20 to 01:13:06). At the full text width their text prints at
+about 9 pt. The rate panels of the provisioned dashboard (`ops/grafana/dashboards/gateway.json`, panels 1, 3, 4, 5, 8
+and 11) now hide a series whose maximum over the time range is 0, so a legend lists only what happened. In the
+fallbacks panel the two series have the same values (16 fallbacks each over the two bursts), so one line lies on top
+of the other. `article/dashboard_figure.py` now only crops each capture to its panel.
